@@ -2,7 +2,7 @@
 
 봄날애 커튼 블라인드 수원 영통 직영점(수원시 영통구 신원로 55 9층 909호)의 지역 SEO 사이트. Next.js 14 정적 export.
 코드 뼈대는 만능설비박사(`mnhousing_prj`)에서 가져오고 데이터·조합기·문장·디자인은 새로 만들었다(2026-11-29).
-저장소 https://github.com/Jeongdonghwan/bomnal_prj.git — main 푸시마다 GitHub Actions 가 빌드해 deploy 브랜치로. 서버 폴더 `/var/www/bomnal`(예정).
+저장소 https://github.com/Jeongdonghwan/bomnalct_prj.git (2026-11-30 변경, 예전 bomnal_prj 는 원격 old-origin 으로 남김) — main 푸시마다 GitHub Actions 가 빌드해 deploy 브랜치로. 서버 폴더 `/var/www/bomnal`(예정).
 
 ## 사용자 결정 (2026-11-29)
 - 지역은 수원·동탄 쪽. 키워드 1만 개. 블로그 사진 사용 가능. 연락처는 따로 알려 주기로 함(지금은 플레이스 안심번호).
