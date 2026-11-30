@@ -66,8 +66,8 @@ export const SectionHead = ({ no, title, sub }: { no?: string; title: string; su
   </header>
 );
 
-// 로고: 상호 첫 글자(세리프) + 아래 벽돌색 선
-export const LogoMark = () => <span className="logo-mark" aria-hidden="true">봄</span>;
+// 로고: 초록 바탕 흰 B + 잎 (scripts/make_logo.py)
+export const LogoMark = () => <img className="logo-mark" src="/brand/mark.png" alt={`${BRAND} 로고`} width={256} height={256} />;
 
 const NAV = [['/service/', '상품 안내'], ['/cases/', '시공 사례'], ['/qna/', 'Q&A'], ['/area/', '지역·단지']] as const;
 

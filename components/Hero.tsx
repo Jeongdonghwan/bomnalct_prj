@@ -1,7 +1,7 @@
 // 메인 히어로 시안 두 가지 (2026-11-30) — A: 화면 가득 사진, 제목은 아래 왼쪽에 작게·버튼 없음(구름커튼·무드 방식), B: 밝은 바탕에 큰 명조 제목 + 사진 두 장 겹침 + 사실 세 칸
 // h = false 이면 제목을 h1 이 아니라 p 로 그린다(시안 비교 페이지에서 h1 이 둘이 되지 않게).
-import { BRAND, BUSINESS, tel } from '../lib/site';
-import { Actions, CaseImg } from './Common';
+import { BLOG, BRAND, BUSINESS, PLACE, tel } from '../lib/site';
+import { Actions, CaseImg, IconDoc, IconPhone, IconPin } from './Common';
 
 const Title = ({ h, cls, children }: { h: boolean; cls?: string; children: React.ReactNode }) => (h ? <h1 className={cls}>{children}</h1> : <p className={cls}>{children}</p>);
 const HERO = { w: 1382, h: 778 };
@@ -14,7 +14,11 @@ export const HeroA = ({ h = true }: { h?: boolean }) => (
       <Title h={h} cls="hf-h"><span>수원·동탄 커튼·블라인드</span>{' '}<span className="hero-sub">샘플을 들고 가서 창마다 재고 맞춥니다</span></Title>
       <p className="hf-note">실측·견적 무료 · 수원 전 지역과 화성 동탄 방문</p>
     </div>
-    <a className="hf-fab" href={tel}>방문 실측 예약</a>
+    <p className="hf-side">
+      <a href={tel} className="s-call"><IconPhone /><span>전화<br />걸기</span></a>
+      <a href={PLACE} target="_blank" rel="noopener noreferrer"><IconPin /><span>네이버<br />플레이스</span></a>
+      <a href={BLOG} target="_blank" rel="noopener noreferrer"><IconDoc /><span>블로그<br />후기</span></a>
+    </p>
   </section>
 );
 

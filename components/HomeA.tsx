@@ -29,8 +29,8 @@ const FAQ = [
 
 // 큰 사진 타일 — 사진은 블로그 시공 후기에서 고른 것
 const TILES = [
-  { k: '커튼', en: 'Curtain', t: '커튼', d: '맞춤·암막·쉬폰·이중·형상기억·전동', photo: 'w083' },
-  { k: '블라인드', en: 'Blind', t: '블라인드', d: '콤비·우드·알루미늄', photo: 'w043' },
+  { k: '커튼', en: 'Curtain', t: '커튼', d: '맞춤·암막·쉬폰·이중·형상기억·전동', photo: 'w079' },
+  { k: '블라인드', en: 'Blind', t: '블라인드', d: '콤비·우드·알루미늄', photo: 'w018' },
   { k: '쉐이드', en: 'Roll Screen · Shade', t: '롤스크린·쉐이드', d: '롤스크린·트리플쉐이드·유니슬랫·버티컬', photo: 'w098' },
   { k: '상가', en: 'Office · Shop', t: '상가·사무실', d: '사무실·상가·공공기관 창', photo: 'w105' },
 ];
@@ -75,14 +75,9 @@ export function HomeA({ h = true }: { h?: boolean }) {
             <h2 className="hm-h">매장에서 고르셔도,<br />치수는 댁에서 다시 잽니다.</h2>
             <p>{BRAND}은 수원시 {BUSINESS.streetAddress}에 매장을 둔 커튼·블라인드 맞춤 제작 업체입니다. 창마다 크기와 커튼박스 깊이가 달라, 샘플을 들고 방문해 설치할 창을 하나씩 잽니다.</p>
             <p>실측과 견적은 무료이고, 전화로 예약하시면 수원 전 지역과 화성 동탄으로 방문합니다.</p>
-            <dl className="hm-facts">
-              <div><dt>{reviews}</dt><dd>블로그 시공 후기</dd></div>
-              <div><dt>{SVC_ORDER.length}</dt><dd>다루는 상품</dd></div>
-              <div><dt>무료</dt><dd>방문 실측·견적</dd></div>
-            </dl>
           </div>
           <div className="hm-mosaic" data-reveal>
-            <CaseImg id="w028" /><CaseImg id="w043" /><CaseImg id="w083" />
+            <CaseImg id="w078" /><CaseImg id="w095" /><CaseImg id="w023" />
           </div>
         </div>
       </section>
@@ -118,7 +113,7 @@ export function HomeA({ h = true }: { h?: boolean }) {
 
       <section className="hm hm-svc">
         <div className="wrap">
-          <h2 className="hm-eye hm-eye-h">다루는 상품</h2>
+          <header className="hm-center" data-reveal><p className="hm-eye">Products</p><h2 className="hm-h">다루는 상품</h2></header>
           <div className="hm-svc-g" data-reveal>
             {TILES.map((x) => (
               <Link key={x.k} href={`/service/${x.k}/`} className="hm-cell" prefetch={false}>
@@ -175,7 +170,7 @@ export function HomeA({ h = true }: { h?: boolean }) {
       </section>
 
       <section className="hm-end">
-        <div className="hm-end-bg"><CaseImg id="w028" /></div>
+        <div className="hm-end-bg"><CaseImg id="w097" /></div>
         <div className="wrap" data-reveal>
           <p className="hm-eye">Free Measure</p>
           <h2>방문 실측 예약</h2>
