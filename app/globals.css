@@ -745,10 +745,20 @@ html body:has(#vb:checked) .nav-m, html body:has(#vb:checked) .nav-m a + a { bor
 .hm-intro-g { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
 .hm-intro-g p:not(.hm-eye) { margin: 0 0 14px; font-size: .95rem; line-height: 2; color: #55504a; }
 .hm-intro-g .hm-h { margin-bottom: 34px; }
-.hm-mosaic { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 14px; aspect-ratio: 1 / 1.04; }
-.hm-mosaic img { width: 100%; height: 100%; object-fit: cover; min-height: 0; }
-.hm-mosaic img:first-child { grid-row: 1 / 3; height: 62%; align-self: start; }
-.hm-mosaic img:nth-child(2), .hm-mosaic img:nth-child(3) { transform: translateY(8%); }
+/* 소개 사진 두 장 — 위아래 선을 맞추고, 커튼 걷히듯 열린다(.mask). 올리면 천천히 확대 */
+.hm-duo { display: grid; grid-template-columns: 1.45fr 1fr; gap: 16px; aspect-ratio: 1 / .74; }
+.hm-duo figure { margin: 0; min-height: 0; } .hm-duo .mask::after { background: var(--mist); }
+.hm-duo img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s var(--ease); } .hm-duo figure:hover img { transform: scale(1.05); }
+.hm-go { margin-top: 30px !important; } .hm-go a { display: inline-flex; align-items: center; gap: 8px; padding-bottom: 4px; border-bottom: 1px solid currentColor; font-size: .9rem; font-weight: 600; color: var(--navy); text-decoration: none; } .hm-go svg { transition: transform .3s var(--ease); } .hm-go a:hover svg { transform: translateX(5px); }
+/* 시공 사진 띠 — 화면 폭 전체로 천천히 흐르고, 올리면 멈춘다 */
+.hm-flow { overflow: hidden; }
+.hm-flow-t { display: flex; gap: 20px; width: max-content; animation: flow 70s linear infinite; }
+.hm-flow:hover .hm-flow-t { animation-play-state: paused; }
+.hm-flow figure { flex: none; width: clamp(240px, 27vw, 400px); margin: 0; }
+.hm-flow figure > div { overflow: hidden; } .hm-flow img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; transition: transform 1.2s var(--ease); } .hm-flow figure:hover img { transform: scale(1.05); }
+.hm-flow figcaption { margin-top: 14px; } .hm-flow small { display: block; font-size: .74rem; color: #9a948c; } .hm-flow b { display: block; margin-top: 4px; font-size: .9rem; font-weight: 600; }
+@keyframes flow { to { transform: translateX(calc(-50% - 10px)); } }
+@media (prefers-reduced-motion: reduce) { .hm-flow { overflow-x: auto; } .hm-flow-t { animation: none; } }
 .hm-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; margin-bottom: 44px; }
 .hm-row a { display: inline-flex; align-items: center; gap: 6px; font-size: .86rem; color: #55504a; text-decoration: none; white-space: nowrap; } .hm-row a:hover { color: var(--sky); }
 .hm-grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 44px 20px; }
@@ -786,7 +796,7 @@ html body:has(#vb:checked) .nav-m, html body:has(#vb:checked) .nav-m a + a { bor
 .hm-end p:not(.hm-eye) { margin: 14px auto 0; max-width: 560px; font-size: .9rem; color: #6d675f; }
 .hm-end-b { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 30px; }
 @media (max-width: 899px) {
-  .hm { padding: 76px 0; } .hm-intro-g { grid-template-columns: 1fr; gap: 44px; } .hm-mosaic { order: -1; }
+  .hm { padding: 76px 0; } .hm-intro-g { grid-template-columns: 1fr; gap: 44px; } .hm-duo { order: -1; } .hm-flow-t { gap: 12px; animation-duration: 50s; } @keyframes flow { to { transform: translateX(calc(-50% - 6px)); } }
     .hm-grid3 { grid-template-columns: 1fr 1fr; gap: 28px 12px; } .hm-row { margin-bottom: 28px; }
   .hm-cells { grid-template-columns: 1fr 1fr; } .hm-cells li, .hm-cells li:first-child { padding: 26px 16px 30px 0; border-right: 0; border-bottom: 1px solid rgba(255,255,255,.1); }
   .hm-band { padding: 26px 22px; } .hm-band p { font-size: 1rem; } .hm-band > div, .hm-band .lk { width: 100%; }
