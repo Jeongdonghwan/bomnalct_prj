@@ -809,3 +809,20 @@ html body:has(#vb:checked) .nav-m, html body:has(#vb:checked) .nav-m a + a { bor
 .hf-side a { display: grid; justify-items: center; gap: 6px; width: 74px; padding: 13px 4px 11px; border-radius: 8px; background: #fff; border: 1px solid var(--line); color: var(--navy); font-size: .74rem; font-weight: 700; line-height: 1.3; text-align: center; text-decoration: none; transition: background .2s, color .2s, border-color .2s; }
 .hf-side a:hover { border-color: var(--navy); } .hf-side .s-call { background: var(--sky); border-color: var(--sky); color: #fff; } .hf-side .s-call:hover { background: var(--navy); border-color: var(--navy); }
 @media (max-width: 899px) { .hf-side { display: none; } }
+
+/* 히어로 v5 (2026-12-01) — 짙은 숲색 바탕, 왼쪽 글 + 오른쪽 세로 사진 세 칸. 사진은 위에서 커튼 내려오듯 차례로 열리고 천천히 자리 잡는다 */
+.hf2 { align-items: center; } .hf2::after { display: none; }
+.hf-g { position: relative; width: 100%; display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1fr); gap: 64px; align-items: center; padding-top: 128px; padding-bottom: 72px; }
+.hf2 .hf-h > span:first-child { margin-bottom: 14px; font-family: 'Pretendard Variable', Pretendard, sans-serif; font-size: .95rem; font-weight: 600; letter-spacing: 0; color: #8fd6a6; }
+.hf2 .hero-sub { font-size: clamp(2rem, 3.6vw, 3.2rem); line-height: 1.32; }
+.hf-btns { display: flex; flex-wrap: wrap; gap: 10px; margin: 40px 0 0; } .hf-btns svg { width: 18px; height: 18px; }
+.hf-panels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; height: min(66svh, 640px); }
+.hf-panels figure { margin: 0; overflow: hidden; animation: drop 1.3s var(--ease) both; }
+.hf-panels figure:nth-child(2) { margin: 44px 0 -44px; animation-delay: .18s; } .hf-panels figure:nth-child(3) { animation-delay: .36s; }
+.hf-panels img { display: block; width: 100%; height: 100%; object-fit: cover; animation: settle 3.2s var(--ease) both; }
+@keyframes drop { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+@media (max-width: 899px) {
+  .hf2 { min-height: 0; } .hf-g { grid-template-columns: 1fr; gap: 34px; padding-top: 124px; padding-bottom: 48px; }
+  .hf-panels { order: -1; height: 46svh; gap: 8px; } .hf-panels figure:nth-child(2) { margin: 20px 0 -20px; } .hf-btns .lk { flex: 1 1 0; }
+}
+@media (prefers-reduced-motion: reduce) { .hf-panels figure, .hf-panels img { animation: none; } }

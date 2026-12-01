@@ -4,15 +4,19 @@ import { BLOG, BRAND, BUSINESS, PLACE, tel } from '../lib/site';
 import { Actions, CaseImg, IconDoc, IconPhone, IconPin } from './Common';
 
 const Title = ({ h, cls, children }: { h: boolean; cls?: string; children: React.ReactNode }) => (h ? <h1 className={cls}>{children}</h1> : <p className={cls}>{children}</p>);
-const HERO = { w: 1382, h: 778 };
 
+// 사진은 원본 폭이 966px 이하라 화면 가득 늘리면 흐리다 → 짙은 바탕에 세로 사진 세 칸(원본 크기 안쪽)으로 보여 준다(2026-12-01)
+const PANELS = ['w036', 'w079', 'w075'];
 export const HeroA = ({ h = true }: { h?: boolean }) => (
-  <section className="hero-full">
-    <div className="hf-bg"><img src="/img/hero-home.webp" alt={`${BRAND} 시공 사진 - 거실 이중커튼`} width={HERO.w} height={HERO.h} /></div>
-    <div className="wrap hf-in">
-      <p className="hf-eyebrow">CURTAIN · BLIND — SUWON · DONGTAN</p>
-      <Title h={h} cls="hf-h"><span>수원·동탄 커튼·블라인드</span>{' '}<span className="hero-sub">샘플을 들고 가서 창마다 재고 맞춥니다</span></Title>
-      <p className="hf-note">실측·견적 무료 · 수원 전 지역과 화성 동탄 방문</p>
+  <section className="hero-full hf2">
+    <div className="wrap hf-g">
+      <div className="hf-tx">
+        <p className="hf-eyebrow">CURTAIN · BLIND — SUWON · DONGTAN</p>
+        <Title h={h} cls="hf-h"><span>수원·동탄 커튼·블라인드</span>{' '}<span className="hero-sub">샘플을 들고 가서<br />창마다 재고 맞춥니다</span></Title>
+        <p className="hf-note">실측·견적 무료 · 수원 전 지역과 화성 동탄 방문</p>
+        <p className="hf-btns"><a className="lk lk-white" href={tel}><IconPhone />전화 걸기</a><a className="lk lk-wline" href={PLACE} target="_blank" rel="noopener noreferrer">네이버 플레이스</a></p>
+      </div>
+      <div className="hf-panels">{PANELS.map((id) => <figure key={id}><CaseImg id={id} lazy={false} /></figure>)}</div>
     </div>
     <p className="hf-side">
       <a href={tel} className="s-call"><IconPhone /><span>전화<br />걸기</span></a>
