@@ -7,7 +7,7 @@ const Title = ({ h, cls, children }: { h: boolean; cls?: string; children: React
 
 // 히어로 A v6 (2026-12-02) — 참고: inspring·freecurtain·ryntex. 커튼 사진을 화면 가득 깔고 어둡게 눌러, 가운데에 큰 제목과 상담 버튼.
 // 사진 세 장이 6초마다 천천히 넘어간다(CSS 만). 원본 폭이 966px 이하라 살짝 흐리게 눌러 배경으로만 쓴다. 아래에 연락 정보 띠.
-const SLIDES = ['w095', 'w075', 'w023'];
+const SLIDES = ['w028', 'w079', 'w023']; // 밝은 거실 사진 — 커튼이 넓게 보이는 것
 export const HeroA = ({ h = true }: { h?: boolean }) => (
   <>
     <section className="hero-full hf3">

@@ -9,7 +9,7 @@ import { getQnas, qnaPath } from '../lib/qna';
 import { BLOG, BRAND, CONTACT, PLACE, tel } from '../lib/site';
 import { faqJsonLd, itemListJsonLd } from '../lib/jsonld';
 import { FAQ, FLOW } from './HomeA';
-import { CaseImg, IconArrow, IconPhone, IconPin, JsonLd, casesByTag } from './Common';
+import { CaseImg, IconArrow, IconPhone, JsonLd, casesByTag } from './Common';
 
 const WORDS = ['맞춤커튼', '암막커튼', '차르르커튼', '이중커튼', '형상기억커튼', '전동커튼', '콤비블라인드', '우드블라인드', '알루미늄블라인드', '롤스크린', '트리플쉐이드', '유니슬랫', '버티컬'];
 const TABS = [
@@ -51,23 +51,17 @@ export function HomeC({ h = true }: { h?: boolean }) {
       <JsonLd data={[faqJsonLd(FAQ), itemListJsonLd(hubs.slice(0, 30).map((p) => ({ name: p.kw, path: pageEncodedPath(p) })))]} />
 
       <section className="hc-hero">
-        <div className="wrap hc-bento">
-          <div className="hc-t hc-t1">
-            <p className="hc-en">Curtain &amp; Blind, Suwon · Dongtan</p>
-            <Title h={h}><span>수원·동탄 커튼·블라인드</span>{' '}<span className="hc-big">샘플을 들고 가서<br />창마다 재고<br />맞춥니다</span></Title>
+        <div className="wrap hc-h2">
+          <div className="hc-htx">
+            <p className="hc-en">Curtain &amp; Blind</p>
+            <Title h={h}><span>수원·동탄 커튼·블라인드</span>{' '}<span className="hc-big">샘플을 들고 가서<br />창마다 재고 맞춥니다</span></Title>
+            <p className="hc-hnote">실측·견적 무료 · 수원 전 지역과 화성 동탄 방문</p>
             <p className="hc-btns">
-              <a className="hc-b hc-b-w" href={tel}><IconPhone />{CONTACT.phone}</a>
-              <a className="hc-b hc-b-l" href={PLACE} target="_blank" rel="noopener noreferrer"><IconPin />네이버 플레이스</a>
+              <a className="hc-b hc-b-g" href={tel}><IconPhone />전화 걸기</a>
+              <a className="hc-b hc-b-o" href={PLACE} target="_blank" rel="noopener noreferrer">네이버 플레이스</a>
             </p>
           </div>
-          <figure className="hc-t hc-t2"><CaseImg id="w095" lazy={false} /><figcaption>수원 아파트 · 거실 속커튼</figcaption></figure>
-          <figure className="hc-t hc-t3"><CaseImg id="w023" lazy={false} /><figcaption>용인 흥덕 · 거실 커튼</figcaption></figure>
-          <div className="hc-t hc-t4">
-            <p className="hc-en">Free measure</p>
-            <b>실측·견적 무료</b>
-            <span>수원 전 지역 · 화성 동탄<br />전화 예약 후 방문</span>
-            <Link href="/cases/" prefetch={false}>시공 사진 보기<IconArrow /></Link>
-          </div>
+          <figure className="hc-hph"><CaseImg id="w095" lazy={false} /></figure>
         </div>
       </section>
 

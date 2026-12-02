@@ -811,9 +811,9 @@ html body:has(:is(#vb, #vc):checked) .nav-m, html body:has(:is(#vb, #vc):checked
 @media (max-width: 899px) { .hf-side { display: none; } }
 /* 히어로 v6 (2026-12-02) — 화면 가득 커튼 사진(자동으로 넘어감) + 가운데 큰 제목·버튼 + 아래 연락 정보 띠 */
 .hf3 { min-height: min(86svh, 800px); align-items: center; justify-content: center; text-align: center; }
-.hf3::after { background: rgba(12, 24, 18, .56); }
+.hf3::after { background: rgba(12, 24, 18, .34); }
 .hf-slides { position: absolute; inset: 0; }
-.hf-slides img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; filter: blur(1.5px); animation: hfs 18s infinite; }
+.hf-slides img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; animation: hfs 18s infinite; }
 .hf-slides img:nth-child(2) { animation-delay: 6s; } .hf-slides img:nth-child(3) { animation-delay: 12s; }
 @keyframes hfs { 0% { opacity: 0; transform: scale(1.03); } 6%, 33% { opacity: 1; } 40% { opacity: 0; transform: scale(1.11); } 100% { opacity: 0; transform: scale(1.11); } }
 .hf3-in { position: relative; z-index: 2; width: 100%; max-width: 900px; padding: 150px 20px 84px; }
@@ -944,3 +944,25 @@ html body:has(:is(#vb, #vc):checked) .nav-m, html body:has(:is(#vb, #vc):checked
 .sian-c { display: none; }
 #vc:checked ~ .sian-a, #vc:checked ~ .sian-b { display: none; } #vc:checked ~ .sian-c { display: block; }
 #vc:checked ~ .sian-sw label[for="vc"] { background: #fff; color: #111; }
+
+/* 시안 C 히어로 v2 (2026-12-02) — 칸 네 개가 난잡하다는 지적: 흰 바탕에 제목 하나 + 사진 한 장만 */
+.hc-hero { padding: 0; }
+.hc-h2 { display: grid; grid-template-columns: 1fr 1.05fr; gap: 64px; align-items: center; padding-top: 56px; padding-bottom: 72px; }
+.hc-htx { animation: hcup .9s var(--ease) both; }
+.hc-hero .hc-h1 { color: #14201a; } .hc-hero .hc-h1 > span:first-child { color: var(--sky); font-weight: 700; }
+.hc-hero .hc-big { font-size: clamp(2.2rem, 4vw, 3.6rem); line-height: 1.24; }
+.hc-hnote { margin: 22px 0 0; font-size: 1rem; color: var(--muted); }
+.hc-b-g { background: var(--sky); color: #fff; } .hc-b-g:hover { background: var(--deep); }
+.hc-b-o { border: 1px solid #14201a; color: #14201a; } .hc-b-o:hover { background: #14201a; color: #fff; }
+.hc-hero .hc-b { min-width: 170px; padding: 17px 26px; }
+.hc-hph { margin: 0; overflow: hidden; animation: hcup .9s .12s var(--ease) both; }
+.hc-hph img { display: block; width: 100%; height: auto; aspect-ratio: 5 / 4; object-fit: cover; animation: settle 3s var(--ease) both; }
+.hc-words { margin-top: 0; }
+@media (max-width: 899px) {
+  .hc-h2 { grid-template-columns: 1fr; gap: 26px; padding-top: 0; padding-bottom: 40px; }
+  .hc-hph { order: -1; margin: 0 -16px; } .hc-hph img { aspect-ratio: 4 / 3; }
+  .hc-hero .hc-big { font-size: 1.95rem; } .hc-hnote { font-size: .92rem; margin-top: 16px; }
+  .hc-hero .hc-btns { margin-top: 24px; } .hc-hero .hc-btns .hc-b { flex: 1 1 0; min-width: 0; padding: 16px 10px; }
+}
+@media (prefers-reduced-motion: reduce) { .hc-htx, .hc-hph, .hc-hph img { animation: none; } }
+.hf3 .hf-h, .hf3 .hf-note, .hf3 .hf-eyebrow { text-shadow: 0 1px 18px rgba(0,0,0,.45); }
