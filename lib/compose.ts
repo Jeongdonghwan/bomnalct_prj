@@ -73,9 +73,9 @@ function placeLines(P: Place, w: string): string[] {
   }
   const a = P.apt;
   if (a) {
-    out.push(`${n}에는 K-apt 기준 아파트 단지 ${a.count}곳, ${num(a.hh)}세대가 있어 ${w} 문의도 단지마다 창 구조가 다릅니다.`);
-    out.push(`사용승인 연도가 ${a.oldest}년부터 ${a.newest}년까지 걸쳐 있어, ${n} ${w} 문의는 단지마다 치수를 따로 잽니다.`);
-    if (a.top.length >= 2) out.push(`${n}에서 세대 수가 큰 단지는 ${a.top[0].name}(${a.top[0].year}년·${num(a.top[0].hh)}세대)과 ${a.top[1].name}(${a.top[1].year}년·${num(a.top[1].hh)}세대)이고, ${w} 문의도 이런 단지에서 많이 옵니다.`);
+    out.push(`${n}에는 K-apt 기준 아파트 단지 ${a.count}곳, ${num(a.hh)}세대가 있고, 단지마다 창 구조가 달라 ${w} 상담은 방문 실측부터 합니다.`);
+    out.push(`사용승인 연도가 ${a.oldest}년부터 ${a.newest}년까지 걸쳐 있어, ${n} ${w} 상담에서는 단지마다 치수를 따로 잽니다.`);
+    if (a.top.length >= 2) out.push(`${n}에서 세대 수가 큰 단지는 ${a.top[0].name}(${a.top[0].year}년·${num(a.top[0].hh)}세대), ${a.top[1].name}(${a.top[1].year}년·${num(a.top[1].hh)}세대)로, ${w} 상담 때 단지 이름을 알려 주시면 방문 일정을 잡기 쉽습니다.`);
     if (a.before2005 > 0) out.push(`${n} 단지 가운데 ${a.before2005}곳은 2005년 이전에 지어져, 커튼박스가 얕거나 없는 창인지를 ${w} 상담 때 먼저 봅니다.`);
     if (a.since2015 > 0) out.push(`2015년 이후 지어진 ${n} 단지 ${a.since2015}곳은 ${w} 상담 때 커튼박스 깊이와 전동 레일용 전원 자리를 함께 확인합니다.`);
     if (a.maxFloor) out.push(`${n}에서 가장 높은 동은 ${a.maxFloor}층으로, 층과 향에 따라 볕이 달라 ${w} 상담에서는 원단을 집에서 대어 보고 정합니다.`);
@@ -90,8 +90,8 @@ function placeLines(P: Place, w: string): string[] {
   if (!a && P.kind === '동') {
     const C = PLACES[P.parent];
     out.push(`${j(n, '은')} ${P.admin.replace(` ${n}`, '')}의 행정동 이름으로, ${w} 문의는 주소를 알려 주시면 방문 일정을 잡습니다.`);
-    if (C?.apt) out.push(`${C.name} 전체로는 K-apt 기준 아파트 단지 ${C.apt.count}곳이 있고, ${n} ${w} 문의도 단지마다 치수를 따로 잽니다.`);
-    if (C?.apt?.top[0]) out.push(`${C.name}에서 세대 수가 가장 큰 단지는 ${C.apt.top[0].name}(${C.apt.top[0].year}년·${num(C.apt.top[0].hh)}세대)이고, ${n} ${w} 문의도 같은 일정으로 방문합니다.`);
+    if (C?.apt) out.push(`${C.name} 전체로는 K-apt 기준 아파트 단지 ${C.apt.count}곳이 있고, ${n} ${w} 상담에서도 단지마다 치수를 따로 잽니다.`);
+    if (C?.apt?.top[0]) out.push(`${C.name}에서 세대 수가 가장 큰 단지는 ${C.apt.top[0].name}(${C.apt.top[0].year}년·${num(C.apt.top[0].hh)}세대)이고, ${n} ${w} 방문 실측도 같은 일정으로 잡을 수 있습니다.`);
   }
   return out;
 }
@@ -219,6 +219,7 @@ export function ray(p: Page) {
       : p.service === '시공' ? `${j(p.kw, '은')} 방문 실측, 원단 선택, 제작, 설치 순서로 진행합니다.`
       : p.service === '업체' ? `${j(p.kw, '은')} 방문 실측을 하는지, 샘플을 집에서 보는지, 제작과 시공을 직접 하는지로 비교합니다.`
       : p.service === '상가' ? `${j(p.kw, '은')} 방염 여부와 설치 시간을 먼저 정한 뒤 창에 맞는 제품을 고릅니다.`
+      : p.service === '커튼' ? `${j(p.kw, '은')} 창 치수를 재서 원단·주름·기장을 정해 맞춰 만들고, ${n}에서는 주로 ${svc.rooms}에 답니다.`
       : `${j(p.kw, '은')} ${j(svc.one, '을')} 말하며, ${n}에서는 주로 ${svc.rooms}에 답니다.`,
     pl[0],
     pick([`${BRAND}은 전화 예약을 받으면 샘플을 가지고 ${j(n, '으로')} 방문해 무료로 실측하고 견적을 냅니다.`,
