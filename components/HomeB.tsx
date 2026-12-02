@@ -88,11 +88,18 @@ export function HomeB({ h = true }: { h?: boolean }) {
 
       {rail.length > 0 && <section className="sec">
         <div className="wrap">
-          <SectionHead no="03" title="블로그에 올린 시공 사진" sub="수원·동탄 단지에서 실제로 설치한 창입니다." />
-          <div className="rail" data-reveal>
-            {rail.map((c) => <figure key={c.id}><CaseImg id={c.id} /><figcaption><b>{c.where}</b>{c.space}</figcaption></figure>)}
+          <header className="hm-row" data-reveal>
+            <div><h2 className="hm-h">{BRAND} 시공 사진</h2></div>
+            <Link href="/cases/" prefetch={false}>전체 보기<IconArrow /></Link>
+          </header>
+        </div>
+        {/* 같은 크기 사진이 옆으로 천천히 흐른다(시안 A 와 같은 띠) */}
+        <div className="hm-flow" data-reveal>
+          <div className="hm-flow-t">
+            {[0, 1].map((n) => rail.map((c) => (
+              <figure key={`${n}${c.id}`} aria-hidden={n === 1 || undefined}><div><CaseImg id={c.id} /></div><figcaption><small>{c.where}</small><b>{c.space}</b></figcaption></figure>
+            )))}
           </div>
-          <p className="more-line"><Link href="/cases/" prefetch={false}>시공 사례 전체 보기<IconArrow /></Link></p>
         </div>
       </section>}
 
