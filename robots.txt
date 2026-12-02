@@ -3,4 +3,4 @@ Allow: /
 Disallow: /*?_rsc=
 Disallow: /*/index.txt
 
-Sitemap: https://bomnalcurtain.example/sitemap.xml
+Sitemap: https://bomnalcurtain.co.kr/sitemap.xml
