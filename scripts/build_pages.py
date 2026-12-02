@@ -17,7 +17,7 @@ from openpyxl.styles import Font, PatternFill, Alignment
 
 sys.stdout.reconfigure(encoding='utf-8')
 ROOT = Path(__file__).resolve().parent.parent
-SITE_URL = 'https://bomnalcurtain.example'  # lib/site.ts 와 같게 — 도메인 받으면 바꾼다
+SITE_URL = 'https://bomnalcurtain.co.kr'  # lib/site.ts 와 같게 — 도메인 받으면 바꾼다
 TARGET = 10000
 
 GROUPS = {  # lib/compose.ts SVC 키 = /service/<키>/

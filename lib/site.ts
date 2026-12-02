@@ -2,7 +2,7 @@
 // 근거: source/FACTS.md — 네이버 플레이스(1708258291), 네이버 블로그 tear4545 시공 후기.
 // 확인 필요(SITE.md): 도메인, 상담 전화(사용자가 따로 알려 주기로 함 — 지금은 플레이스 안심번호), 동탄점 주소.
 
-export const SITE_URL = process.env.SITE_URL || 'https://bomnalcurtain.example'; // TODO 도메인 받으면 교체(scripts/build_pages.py·data/drip.json 도 같이)
+export const SITE_URL = process.env.SITE_URL || 'https://bomnalcurtain.co.kr'; // 2026-12-02 확정(scripts/build_pages.py·data/drip.json 도 같은 값)
 export const BRAND = '봄날애커튼';
 export const SITE_NAME = `${BRAND} | 수원·동탄 커튼·블라인드 맞춤 제작`;
 
