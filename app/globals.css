@@ -966,3 +966,28 @@ html body:has(:is(#vb, #vc):checked) .nav-m, html body:has(:is(#vb, #vc):checked
 }
 @media (prefers-reduced-motion: reduce) { .hc-htx, .hc-hph, .hc-hph img { animation: none; } }
 .hf3 .hf-h, .hf3 .hf-note, .hf3 .hf-eyebrow { text-shadow: 0 1px 18px rgba(0,0,0,.45); }
+
+/* 시안 C 히어로 v3 (2026-12-02) — v2 가 너무 단순하다는 지적: 옅은 바탕, 사진 세 장 자동 넘김 + 뒤에 초록 면 + 안내 카드 하나, 글 아래 사실 세 칸 */
+.hc-hero { background: var(--mist); }
+.hc-h2 { grid-template-columns: 1fr 1.02fr; gap: 72px; padding-top: 72px; padding-bottom: 96px; }
+.hc-hnote { max-width: 440px; line-height: 1.8; }
+.hc-hfacts { display: grid; grid-template-columns: 1.3fr .7fr 1.1fr; margin: 44px 0 0; border-top: 1px solid #14201a; }
+.hc-hfacts div { padding: 16px 16px 0 0; } .hc-hfacts div + div { padding-left: 16px; border-left: 1px solid var(--line); }
+.hc-hfacts dt { font-size: .76rem; letter-spacing: .06em; color: #6f8578; } .hc-hfacts dd { margin: 6px 0 0; font-family: var(--hf); font-size: .98rem; font-weight: 600; letter-spacing: -.02em; color: #14201a; }
+.hc-hvis { position: relative; animation: hcup .9s .12s var(--ease) both; }
+.hc-hvis::before { content: ''; position: absolute; left: -26px; bottom: -26px; width: 62%; height: 68%; background: var(--sky); }
+.hc-hph { position: relative; aspect-ratio: 5 / 4.3; animation: none; }
+.hc-hph img { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; opacity: 0; animation: hfs 18s infinite; }
+.hc-hph img:nth-child(2) { animation-delay: 6s; } .hc-hph img:nth-child(3) { animation-delay: 12s; }
+.hc-hcard { position: absolute; right: -22px; bottom: 38px; margin: 0; padding: 20px 24px 22px; background: #fff; border-left: 4px solid var(--sky); }
+.hc-hcard small { display: block; font-family: var(--he); font-style: italic; font-size: 1rem; color: var(--sky); } .hc-hcard b { display: block; margin: 2px 0 6px; font-family: var(--hf); font-size: 1.2rem; font-weight: 700; letter-spacing: -.03em; color: #14201a; } .hc-hcard span { font-size: .84rem; color: var(--muted); }
+.hc-hdots { position: absolute; right: 0; bottom: -26px; margin: 0; } .hc-hdots span { background: #c3ccc6; } .hc-hdots span::after { background: var(--navy); }
+.hc-words { background: #fff; }
+@media (max-width: 899px) {
+  .hc-h2 { grid-template-columns: 1fr; gap: 30px; padding-top: 0; padding-bottom: 44px; }
+  .hc-hvis { order: -1; margin: 0 -16px; } .hc-hvis::before { display: none; } .hc-hph { margin: 0; aspect-ratio: 4 / 3; }
+  .hc-hcard { right: 16px; bottom: -18px; padding: 12px 16px 14px; } .hc-hcard b { font-size: 1rem; } .hc-hcard span { display: none; } .hc-hdots { display: none; }
+  .hc-htx { padding-top: 10px; }
+  .hc-hfacts { grid-template-columns: 1fr; margin-top: 30px; } .hc-hfacts div, .hc-hfacts div + div { display: flex; justify-content: space-between; align-items: baseline; padding: 12px 0; border-left: 0; border-bottom: 1px solid var(--line); } .hc-hfacts dd { margin: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .hc-hvis { animation: none; } .hc-hph img { animation: none; } .hc-hph img:first-child { opacity: 1; } }

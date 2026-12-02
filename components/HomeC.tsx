@@ -3,7 +3,7 @@
 // 사실 근거는 A 와 같다(source/FACTS.md — 플레이스 안내·블로그 운영 방식). 숫자·후기 문구는 넣지 않는다.
 import Link from 'next/link';
 import { OPEN_PAGES, PLACES, openCities, cityPath, pagePath, pageEncodedPath } from '../lib/data';
-import { SVC } from '../lib/compose';
+import { SVC, SVC_ORDER } from '../lib/compose';
 import { getPosts, postPath } from '../lib/blog';
 import { getQnas, qnaPath } from '../lib/qna';
 import { BLOG, BRAND, CONTACT, PLACE, tel } from '../lib/site';
@@ -55,13 +55,22 @@ export function HomeC({ h = true }: { h?: boolean }) {
           <div className="hc-htx">
             <p className="hc-en">Curtain &amp; Blind</p>
             <Title h={h}><span>수원·동탄 커튼·블라인드</span>{' '}<span className="hc-big">샘플을 들고 가서<br />창마다 재고 맞춥니다</span></Title>
-            <p className="hc-hnote">실측·견적 무료 · 수원 전 지역과 화성 동탄 방문</p>
+            <p className="hc-hnote">매장에서 고르셔도 치수는 댁에서 다시 잽니다. 창마다 크기와 커튼박스 깊이가 달라서입니다.</p>
             <p className="hc-btns">
               <a className="hc-b hc-b-g" href={tel}><IconPhone />전화 걸기</a>
               <a className="hc-b hc-b-o" href={PLACE} target="_blank" rel="noopener noreferrer">네이버 플레이스</a>
             </p>
+            <dl className="hc-hfacts">
+              <div><dt>방문 지역</dt><dd>수원 전 지역 · 화성 동탄</dd></div>
+              <div><dt>실측 · 견적</dt><dd>무료</dd></div>
+              <div><dt>다루는 상품</dt><dd>커튼 · 블라인드 {SVC_ORDER.length}가지</dd></div>
+            </dl>
           </div>
-          <figure className="hc-hph"><CaseImg id="w095" lazy={false} /></figure>
+          <div className="hc-hvis">
+            <figure className="hc-hph">{['w095', 'w028', 'w023'].map((id) => <CaseImg key={id} id={id} lazy={false} />)}</figure>
+            <p className="hc-hcard"><small>Free measure</small><b>무료 방문 실측</b><span>전화 예약 후 샘플을 가지고 갑니다</span></p>
+            <p className="hf-dots hc-hdots" aria-hidden="true"><span /><span /><span /></p>
+          </div>
         </div>
       </section>
 
