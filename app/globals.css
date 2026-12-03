@@ -918,3 +918,17 @@ html body:has(:is(#vb, #vc):checked) .nav-m, html body:has(:is(#vb, #vc):checked
 
 /* 모바일: 아래 고정 막대는 첫 화면부터 항상 보인다(2026-12-03, 사용자 지시) */
 @media (max-width: 899px) { .sticky-bar { transform: none !important; } }
+/* 시안 C 둥글게 (2026-12-03, 사용자 지시 "조금 더 둥글둥글하게") — 히어로·마무리는 모서리 둥근 판, 상품은 옅은 바탕 카드, 버튼·사진·상담 칸 모서리 둥글게 */
+.hc-hero { margin: 12px 20px 0; border-radius: 28px; }
+.hc-box { border-top: 0; border-radius: 22px; }
+.hc-b { border-radius: 14px; }
+.hc-pg article { padding-bottom: 22px; background: var(--mist); border-radius: 22px; overflow: hidden; }
+.hc-pg h3, .hc-pg p, .hc-pg ul { margin-left: 20px; margin-right: 20px; }
+.hc-pg ul { gap: 6px; border-top-color: #dfe4e0; }
+.hc-pg li a { display: inline-block; padding: 7px 12px; background: #fff; border-radius: 10px; text-decoration: none; transition: background .2s, color .2s; } .hc-pg li a:hover { background: var(--sky); color: #fff; }
+.hc-flow img { border-radius: 18px; }
+.hc-steps i { border-radius: 50%; }
+.hc-call { border-radius: 22px; }
+.hc-end { margin: 0 20px 20px; border-radius: 28px; }
+.sticky-bar .hero-cta a { border-radius: 12px; }
+@media (max-width: 899px) { .hc-hero { margin: 8px 10px 0; border-radius: 22px; } .hc-end { margin: 0 10px 10px; border-radius: 22px; } .hc-pg article { flex-basis: 80%; } }
