@@ -936,3 +936,8 @@ html body:has(:is(#vb, #vc):checked) .nav-m, html body:has(:is(#vb, #vc):checked
 .hf3::after { background: rgba(12, 24, 18, .46); }
 .hf3 .hf-note { font-size: 1.14rem; font-weight: 600; line-height: 1.75; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.7), 0 2px 20px rgba(0,0,0,.6); }
 @media (max-width: 899px) { .hf3 .hf-note { font-size: 1rem; word-break: keep-all; text-wrap: balance; } }
+/* 종류 비교표·견적 기준표 (2026-12-03) */
+.scroll-x { overflow-x: auto; margin: 0 0 16px; }
+.cx-table tr.on th, .cx-table tr.on td { background: #f2f6f9; }
+.ray-article .cx-table { font-size: .98rem; }
+@media (max-width: 640px) { .ray-article .cx-table tr { grid-template-columns: 1fr; } }

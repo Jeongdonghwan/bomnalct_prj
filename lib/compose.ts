@@ -255,13 +255,16 @@ export function ray(p: Page) {
     { sub: pick(['같이 다는 조합', '방마다 나누는 방법', '함께 보면 좋은 구성'], s, 's5'), p: para(firstOf(gp, s, 's5f'), pair, [...gp, ...what], s, 's5p', 2) },
     { sub: pick(INTENT_H[g], s, 's6'), p: para(il.first, il.rest, [...proc.slice(4), ...gp, ...gc, ...check, ...pair], s, 's6p') },
   ];
-  const KW_AT = new Set([0, 1, 2, 5]); // 절 6개 중 4개 h2 에 키워드 전체
+  const KW_AT = new Set([0, 5]); // 절 6개 중 2개 h2 에만 키워드 전체 (2026-12-03 — 소제목마다 검색어를 되풀이하지 않는다)
+  // 지역 이름은 문단 첫 문장에만 남긴다: 둘째 문장부터는 '권선구 댁', '권선구 커튼 상담' 같은 꾸밈말의 지역 이름을 뺀다.
+  // '권선구에는 단지 141곳'처럼 조사가 붙은 사실 문장과 키워드 전체는 그대로 둔다.
+  const thin = (t: string) => { const ss = t.split(/(?<=[.?!])\s+/); return ss.map((x, i) => (i === 0 ? x : x.split(p.kw).map((y) => y.split(`${n} 집도 `).join('').split(`${n} 집 ${wl}`).join(wl).split(`${n} `).join('')).join(p.kw))).join(' '); };
   // 한 문단에 키워드 전체가 3번을 넘으면 넷째부터는 지역을 뺀 단어만
   const capN = (t: string, max: number) => { let k = 0; return t.split(p.kw).reduce((acc, part, i) => acc + (i === 0 ? '' : (++k > max ? w : p.kw)) + part, ''); };
   const cnt = (t: string) => t.split(p.kw).length - 1;
   // 키워드를 줄여 문단이 200자 아래로 내려가면(이름이 긴 단지) 짧은 문장을 덧붙인다
   const refill = (t: string, i: number, tu: Set<string>) => { let k = 0; while (nsp(t) < 200 && k < 11) { const x = USED.tail[(i + k++) % USED.tail.length]; if (!x.includes(p.kw) && !tu.has(x) && !S.some((y) => y.p.includes(x)) && nsp(t) + nsp(x) <= 260) { t += ` ${x}`; tu.add(x); } } return t; };
-  const mk = (max: number) => { const tu = new Set<string>(); return S.map((x, i) => ({ h: KW_AT.has(i) ? `${p.kw}${i % 2 ? ' — ' : ': '}${x.sub}` : x.sub, p: refill(capN(x.p, max), i * 2, tu) })); };
+  const mk = (max: number) => { const tu = new Set<string>(); return S.map((x, i) => ({ h: KW_AT.has(i) ? `${p.kw}${i % 2 ? ' — ' : ': '}${x.sub}` : x.sub, p: refill(capN(thin(x.p), max), i * 2, tu) })); };
 
   const sf = shuffle(svc.faq, s, 'fq').slice(0, 2).map((f) => ({ q: f.q(n), a: f.a(n) }));
   const cf = shuffle(COMMON_FAQ, s, 'cq').slice(0, 2).map((f) => ({ q: f.q(n, w), a: f.a(n, w) }));
@@ -274,7 +277,14 @@ export function ray(p: Page) {
     sections = mk(max);
   }
 
-  return { title, cat: `${p.city} · ${CAT[P.kind]} · ${svc.name}`, h1sub, lead, summary, facts, sections, faq, svc, description: desc80(p, P), wl };
+  // 견적이 달라지는 기준(업체가 안내하는 네 가지 — intentLines price 와 같은 내용). 금액 숫자는 쓰지 않는다
+  const quote: [string, string][] = [
+    ['창 크기', '가로·세로가 커질수록 원단과 레일이 더 들어갑니다'],
+    ['원단', '암막·쉬폰·린넨 등 고른 원단에 따라 달라집니다'],
+    ['주름 양·장 수', '주름을 넉넉히 잡거나 이중으로 달면 원단이 더 들어갑니다'],
+    ['레일·부속', '전동 레일, 방염 원단처럼 사양이 더해지면 견적서에 따로 적습니다'],
+  ];
+  return { title, cat: `${p.city} · ${CAT[P.kind]} · ${svc.name}`, h1sub, lead, summary, facts, sections, faq, svc, description: desc80(p, P), wl, quote };
 }
 
 // description 45~80자(§5-3): 키워드 → 이 페이지 관련 링크에 실제로 있는 다른 상품 2~3개 → 페이지 사실 하나 → 상담 전화.

@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { OPEN_PAGES, PLACES, getPage, pagePath, pageEncodedPath, cityPath, cityEncodedPath, related, casesFor } from '../../lib/data';
-import { ray } from '../../lib/compose';
+import { OPEN_PAGES, PLACES, getPage, pagePath, pageEncodedPath, cityPath, cityEncodedPath, related, casesFor, seedOf } from '../../lib/data';
+import { ray, SVC } from '../../lib/compose';
 import { breadcrumbJsonLd, faqJsonLd, itemListJsonLd, serviceJsonLd, webPageJsonLd } from '../../lib/jsonld';
 import { BRAND, UPDATED, shareMeta } from '../../lib/site';
 import { Tx, Actions, IconArrow, JsonLd, PhotoTop, pickPhoto } from '../../components/Common';
@@ -30,6 +30,13 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
 const fmt = (d: string) => d.replace(/-/g, '.');
 
 // 레이 구조(composer-patterns §5-4): 분류 줄 → h1(키워드+수식어) → 설명 → 핵심 요약 → 번호 절 6개(한 문단) → 사진 → FAQ → 관련 링크 → 최종 수정
+// 긴 문단은 문장 경계에서 둘로 나눠 싣는다(한 덩어리 6~7문장은 읽기 어렵다)
+const halves = (t: string) => { const ss = t.split(/(?<=[.?!])\s+/); if (ss.length < 4) return [t]; const m = Math.ceil(ss.length / 2); return [ss.slice(0, m).join(' '), ss.slice(m).join(' ')]; };
+// 종류 비교표에 싣는 상품(의도 단어 '상가·시공·업체' 제외) — 설명과 다는 곳은 lib/svc.ts 의 값 그대로
+const KINDS = ['커튼', '암막', '쉬폰', '이중', '형상기억', '전동', '블라인드', '콤비', '우드', '롤스크린'].filter((k) => SVC[k]);
+// 표는 페이지마다 다르게: 지금 보는 상품을 맨 위에, 나머지는 주소 해시 순서로 5개 — 전 페이지에 같은 표 10줄이 그대로 실리지 않게
+const kindsFor = (slug: string, cur: string) => { const rest = KINDS.filter((k) => k !== cur).map((k) => [seedOf(`${slug}::kind::${k}`), k] as [number, string]).sort((x, y) => x[0] - y[0]).map((x) => x[1]); return [...(KINDS.includes(cur) ? [cur] : []), ...rest].slice(0, 6); };
+
 export default function KeywordPage({ params }: { params: { slug: string } }) {
   const p = getPage(params.slug);
   if (!p) notFound();
@@ -87,9 +94,24 @@ export default function KeywordPage({ params }: { params: { slug: string } }) {
           {r.sections.map((x, i) => (
             <section key={x.h} data-reveal>
               <h2>{x.h}</h2>
-              <p><Tx t={x.p} /></p>
+              {halves(x.p).map((t, k) => <p key={k}><Tx t={t} /></p>)}
             </section>
           ))}
+          <section data-reveal>
+            <h2>커튼·블라인드 종류 한눈에 보기</h2>
+            <div className="scroll-x"><table className="cx-table">
+              <thead><tr><th>종류</th><th>어떤 제품인가</th><th>주로 다는 곳</th></tr></thead>
+              <tbody>{kindsFor(p.slug, p.service).map((k) => <tr key={k} className={k === p.service ? 'on' : undefined}><th scope="row">{SVC[k].name}</th><td>{SVC[k].one}</td><td>{SVC[k].rooms}</td></tr>)}</tbody>
+            </table></div>
+          </section>
+          <section data-reveal>
+            <h2>견적이 달라지는 네 가지</h2>
+            <div className="scroll-x"><table className="cx-table">
+              <thead><tr><th>기준</th><th>어떻게 달라지나</th></tr></thead>
+              <tbody>{r.quote.map(([k, v]) => <tr key={k}><th scope="row">{k}</th><td>{v}</td></tr>)}</tbody>
+            </table></div>
+            <p>금액은 창을 재 본 뒤에 창별로 말씀드립니다. 방문 실측과 견적은 무료입니다.</p>
+          </section>
         </article>
 
         {shots.length > 0 && <div className="shots ray-shots">
