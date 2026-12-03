@@ -1,6 +1,8 @@
 // 본문 조합기 — 키워드 페이지 하나의 모든 문장을 만든다 (composer-patterns §5-1~§5-4 레이 구조).
-//   분류 줄 → h1(키워드+수식어) → 설명 한 문단 → "{키워드} 핵심 요약"(결론 + 정보 칸 4) → 번호 절 6개(한 문단 200~260자, 4개 h2 에 키워드)
+//   분류 줄 → h1(키워드+수식어) → 설명 한 문단 → "{키워드} 핵심 요약"(결론 + 정보 칸 4) → 번호 절 6개(이어지는 3~4문장, 2개 h2 에만 키워드)
 //   → "{키워드} 자주 묻는 질문"(4개) → 관련 링크
+// 자연스러운 문장 규칙(composer-patterns §5-6, 2026-12-03): 지역 이름은 설명·핵심 요약·지역 사실 절·질문에만. 나머지 문장은 제품·관리·실측 이야기만 한다.
+//   문단은 풀에 적어 둔 순서대로 이어진 3~4문장을 그대로 싣는다(섞어 붙이지 않는다). 글자 수를 맞추려고 문장을 덧붙이지 않고, 키워드 횟수 하한도 없다.
 // 사실: 업체는 source/FACTS.md(플레이스·블로그), 지역·단지는 data/places.json(K-apt·행정안전부). 가격·비율·보장 숫자는 쓰지 않는다.
 // 문장 속 단어 자리 두 가지: w = 페이지 단어 그대로('커튼가격 문의'처럼 '문의·상담' 앞에만), wl = 제품 이름('커튼 샘플'처럼 물건을 가리킬 때).
 import { Page, Place, PLACES, CITY_FULL, seedOf, related } from './data';
@@ -23,35 +25,35 @@ const productOf = (w: string) => {
   return w.includes('블라인드') ? '블라인드' : '커튼';
 };
 
-// 한 문단: 첫 문장 + 후보를 해시 순서로 이어 붙여 공백 제외 200~260자. cap = rest 에서 먼저 가져올 최대 문장 수(나머지는 pad 에서).
-const USED = { set: new Set<string>(), tail: [] as string[] }; // ray() 한 번 동안 쓴 문장 — 한 페이지에서 같은 문장을 두 절에 쓰지 않는다
-const firstOf = (pool: string[], s: string, salt: string) => { const f = pool.filter((x) => !USED.set.has(x)); return pick(f.length ? f : pool, s, salt); };
-function para(first: string, rest0: string[], pad0: string[], s: string, salt: string, cap = 9): string {
-  const fresh = (a: string[]) => a.filter((x) => !USED.set.has(x) && x !== first);
-  const rest = fresh(rest0), pad = fresh(pad0);
-  const out = [first];
-  let n = nsp(first);
-  const add = (pool: string[], max: number) => {
-    let k = 0;
-    for (const x of pool) {
-      if (n >= 205 || k >= max) break;
-      if (n + nsp(x) > 258 || out.includes(x)) continue;
-      out.push(x); n += nsp(x); k++;
-    }
-  };
-  add(shuffle(rest, s, salt), cap);
-  add(shuffle(pad, s, `${salt}p`), 9);
-  add(shuffle(rest, s, `${salt}r`), 9);
-  while (n < 200) { // 이름이 긴 단지: 260자 안에 들어가는 문장을 더 붙인다(긴 것부터)
-    const x = [...rest, ...pad, ...USED.tail].filter((y) => !out.includes(y) && !USED.set.has(y) && n + nsp(y) <= 260).sort((a, b) => nsp(b) - nsp(a))[0];
-    if (!x) break;
-    out.push(x); n += nsp(x);
-  }
-  for (const x of out) USED.set.add(x);
-  const ord = [...rest0, ...pad0]; // 고른 문장은 풀에 적어 둔 순서대로 — 섞인 순서로 이으면 글이 끊겨 읽힌다
-  const at = (x: string) => { const i = ord.indexOf(x); return i < 0 ? 999 : i; };
-  return [first, ...out.slice(1).sort((a, b) => at(a) - at(b))].join(' ');
-}
+// 지역 이름 자리(§)를 걷어낸다 — 상품·진행 문장은 n 자리에 § 를 넣어 부른 뒤 꾸밈말째 지운다('§ 댁으로' → '댁으로', '§에서 커튼을' → '커튼을').
+const T = '§';
+export const bare = (t: string) => t
+  .replace(/§[과와] 가까운 /g, '').replace(/§[과와] 비슷한 /g, '비슷한 ')
+  .replace(/§ 집 전체/g, '집 전체').replace(/§ 집도 /g, '').replace(/§ (집|댁) /g, '').replace(/같은 § 안에서도 /g, '').replace(/§처럼 /g, '')
+  .replace(/§에서[는도]? /g, '').replace(/§(으로|로|까지|에는|에|의) /g, '').replace(/§ /g, '');
+// 풀에 적은 순서대로 이어진 k 문장(시작 자리만 해시로) — 문장을 섞지 않아야 글이 이어진다
+const win = (pool: string[], s: string, salt: string, k: number) => { if (pool.length <= k) return pool; const i = seedOf(`${s}::${salt}`) % (pool.length - k + 1); return pool.slice(i, i + k); };
+const size = (s: string, salt: string) => 3 + (seedOf(`${s}::${salt}::k`) % 2); // 3~4문장
+
+// ---- 관리 요령(일반 지식, 숫자·보장 표현 없음) — 한 벌이 한 문단이다 ----
+const CARE: Record<'커튼' | '블라인드', { h: string; p: string }[]> = {
+  커튼: [
+    { h: '세탁할 때', p: '커튼은 원단에 따라 물세탁이 되는 것과 세탁소에 맡겨야 하는 것으로 나뉩니다. 집에서 빨 때는 핀을 모두 빼고 세탁망에 넣어 약한 코스로 돌리는 편이 원단에 무리가 덜 가요. 탈수는 짧게 하고 젖은 채로 레일에 다시 걸어 두면, 원단 무게로 주름이 펴지면서 마릅니다. 고르신 원단의 세탁 방법은 설치하는 날 따로 알려 드립니다.' },
+    { h: '평소 관리', p: '평소에는 먼지를 가볍게 털어 주는 것만으로도 세탁 주기를 늘릴 수 있습니다. 환기할 때 커튼을 한쪽으로 모아 두면 바깥 먼지가 원단에 덜 붙어요. 여닫을 때 뻑뻑해졌다면 레일 홈에 먼지가 낀 경우가 많아서, 마른 천으로 홈을 닦아 주면 다시 부드럽게 움직입니다. 주름 간격이 틀어져 보일 때는 핀이 같은 높이에 걸려 있는지부터 보세요.' },
+    { h: '볕과 습기', p: '볕이 강한 창에서 겉커튼만 오래 닫아 두면 볕을 받는 쪽부터 색이 바랠 수 있습니다. 낮에는 속커튼을 펴 두고 겉커튼은 모아 두는 식으로 쓰면 변색을 늦추는 데 도움이 돼요. 겨울에 창에 물기가 맺히는 집이라면 아랫단이 젖지 않게 기장을 조금 띄워 맞추고, 젖었을 때는 펴서 말려 주세요. 묶어 둘 때 매번 같은 자리만 묶지 않으면 주름 자국도 덜 남습니다.' },
+  ],
+  블라인드: [
+    { h: '먼지와 얼룩', p: '블라인드는 날개 위에 먼지가 쌓이는 제품이라, 마른 천이나 먼지떨이로 위에서 아래로 닦아 주는 것이 기본입니다. 알루미늄은 물걸레로 닦아도 되지만 우드는 물기에 약해서 마른 천을 쓰는 편이 좋아요. 콤비블라인드나 롤스크린 같은 원단 제품은 통째로 빨기 어려우니, 얼룩이 생기면 그 부분만 가볍게 닦아 냅니다.' },
+    { h: '올리고 내릴 때', p: '올리고 내릴 때 줄을 비스듬히 당기면 한쪽으로 쏠려 감기기 쉬워서, 줄은 곧게 아래로 당겨 주세요. 창을 열어 둔 채 바람이 세게 들면 아랫단이 창틀에 부딪혀 상할 수 있으니, 환기할 때는 끝까지 올려 둡니다. 줄이 긴 제품은 아이 손이 닿지 않게 고리에 걸어 두는 것이 안전해요. 한쪽으로 기울어 감기기 시작했다면 무리해서 쓰지 말고 연락 주세요.' },
+    { h: '창 자리에 따라', p: '주방이나 욕실 옆처럼 물기와 기름기가 닿는 창은 닦기 쉬운 소재를 고르는 것이 관리의 절반입니다. 볕이 강한 창에서는 낮 동안 날개 각도만 눕혀 두어도 눈부심이 줄어요. 오래 쓰다 보면 고정 부속이 헐거워질 수 있어서, 흔들림이 느껴지면 나사 조임부터 확인합니다. 부속만 바꿔서 고칠 수 있는 경우도 많으니 버리기 전에 먼저 물어보세요.' },
+  ],
+};
+// 상담·진행 방식 — 기본 단어(상품 이름) 페이지의 끝 절. 한 벌이 한 문단이다
+const HOW = [
+  '전화로 주소와 원하는 날짜를 알려 주시면 샘플을 챙겨 댁으로 찾아갑니다. 창마다 가로·세로와 커튼박스 깊이를 재고, 샘플을 벽지와 바닥 옆에 대어 보며 원단을 고르세요. 견적은 실측을 마친 그 자리에서 창별로 말씀드리고, 정하신 사양대로 제작에 들어갑니다. 설치하는 날에는 직접 여닫아 보며 걸리는 곳이 없는지까지 확인해 드려요.',
+  '실측과 제작, 시공, 사후 관리를 외주 없이 직접 합니다. 그래서 치수를 잰 곳과 다는 곳이 같고, 설치 뒤 불편한 점도 같은 곳에 말씀하시면 돼요. 영통 매장에서 먼저 원단을 보셨더라도 치수는 댁에서 다시 잽니다. 방문 실측과 견적은 무료라서, 샘플을 대어 본 뒤 천천히 정하셔도 됩니다.',
+  '수원·동탄 단지에 시공한 사진을 블로그에 계속 올리고 있어서, 비슷한 창에 어떻게 달렸는지 미리 보실 수 있습니다. 마음에 드는 사진이 있으면 상담 때 보여 주세요. 같은 원단이 없더라도 비슷한 두께와 색으로 샘플을 챙겨 갑니다. 제작은 공장 직영이고, 설치도 외주 없이 직접 해요.',
+];
 
 // ---- 지역·단지 사실 문장 ----
 // 말투(2026-12-02): 참고한 업체 블로그 글처럼 '~해요'와 '~합니다'를 섞고, 읽는 사람 걱정 → 저희가 하는 일 순서로 쓴다.
@@ -100,31 +102,6 @@ function placeLines(P: Place, w: string, wl: string): string[] {
   return out;
 }
 
-// ---- 진행 순서 (플레이스 안내 문구·블로그 운영 방식) — 적은 순서가 곧 이야기 순서다 ----
-const processLines = (n: string, w: string, wl: string): string[] => [
-  `${w} 상담은 전화 한 통으로 시작하는데, 주소와 원하는 날짜를 알려 주시면 샘플을 챙겨 ${n} 댁으로 찾아가요.`,
-  `영통 매장에서 먼저 보셨더라도 ${wl} 치수는 ${n} 댁에서 다시 재는데, 창마다 크기와 커튼박스 깊이가 다르기 때문이에요.`,
-  `샘플을 ${n} 집 벽지와 바닥, 조명 옆에 직접 대어 보시면, 매장에서 볼 때와 ${wl} 색이 어떻게 다른지 바로 보여요.`,
-  `${wl} 견적은 ${n} 댁 실측을 마친 그 자리에서 창별로 말씀드리고, 정하신 사양과 치수대로 제작에 들어갑니다.`,
-  `완성되면 약속한 날 ${n} 댁에 가서 ${j(wl, '을')} 달고, 직접 여닫아 보며 걸리는 곳이 없는지까지 확인해 드려요.`,
-  `실측부터 제작, 시공, 사후 관리까지 외주 없이 저희가 직접 하고, ${n} ${w} 상담도 마찬가지예요.`,
-  `방문 실측과 견적은 무료라서, ${n} 댁 창을 재고 ${wl} 샘플을 대어 본 뒤에 천천히 결정하셔도 됩니다.`,
-];
-// 상품 묶음 문장(지역만 들어감)에 섞는, 단어가 든 확인·조합 문장
-const genCheck = (n: string, w: string, wl: string): string[] => [
-  `전화하시기 전에 창 가로·세로를 대략 재 두시면 ${n} ${w} 상담이 훨씬 빨라져요.`,
-  `방의 향과 층을 먼저 알려 주시면 ${n}에서 고르실 ${wl} 범위가 금방 좁혀져요.`,
-  `${wl} 색은 매장에서 볼 때와 집 벽지·바닥 옆에서 볼 때가 달라서, ${n} 댁에서 한 번 더 대어 봅니다.`,
-  `창 옆에 에어컨이나 붙박이장이 있으면 ${wl} 다는 자리가 달라지니, ${n} 댁에 갔을 때 같이 살펴봐요.`,
-  `쓰던 레일이나 부속이 있다면 그대로 쓸 수 있는지도 ${n} ${w} 상담 때 확인해 드립니다.`,
-];
-const genPair = (n: string, w: string, wl: string): string[] => [
-  `${j(wl, '은')} 창 하나만 맞추셔도 되지만, ${n} 집 다른 창과 톤을 맞추려면 같은 날 함께 재는 편이 좋아요.`,
-  `거실과 방의 ${wl} 색을 다르게 하고 싶다면, ${n} ${w} 상담 때 샘플을 방마다 대어 보고 정하세요.`,
-  `나중에 다른 창을 더하실 때도 처음 고른 ${wl} 사양과 어울리는지 ${n} 댁에서 다시 비교해 드려요.`,
-  `발코니·주방처럼 쓰임이 다른 창에는 ${wl} 말고 다른 제품이 맞을 수 있어, ${n} 댁을 방문하면 창별로 권해 드립니다.`,
-];
-
 // ---- 여섯째 절: 단어 의도별 ----
 const INTENT_H: Record<Intent, string[]> = {
   price: ['금액이 달라지는 이유', '견적을 정하는 네 가지', '견적 받을 때 확인할 것'],
@@ -136,7 +113,7 @@ const INTENT_H: Record<Intent, string[]> = {
 };
 const intentLines = (g: Intent, n: string, w: string, wl: string): { first: string; rest: string[] } => ({
   price: { first: `${n}에서 ${wl} 금액이 얼마나 나올지 먼저 궁금하실 텐데, 금액을 가르는 것은 창 크기, 고른 원단, 주름 양이나 장 수, 레일·부속 종류 네 가지예요.`, rest: [
-    `같은 창이라도 주름을 넉넉히 잡으면 원단이 더 들어가서, ${n} ${w} 상담에서는 주름 양부터 정합니다.`,
+    /블라인드|롤스크린/.test(wl) && !wl.includes('커튼') ? `같은 창이라도 한 장으로 달지 여러 장으로 나눌지에 따라 달라져서, ${n} ${w} 상담에서는 나누는 장 수부터 정합니다.` : `같은 창이라도 주름을 넉넉히 잡으면 원단이 더 들어가서, ${n} ${w} 상담에서는 주름 양부터 정합니다.`,
     `이중으로 달면 레일과 원단이 두 벌이라, ${n} ${w} 상담에서는 창별로 한 겹과 두 겹을 나눠 견적을 내 드려요.`,
     `전동 레일이나 방염 원단처럼 사양이 더해지면 ${n} ${w} 상담 때 견적서에 따로 적어 드립니다.`,
     `재 보기 전에는 정확히 말씀드리기 어려워서, ${wl} 금액은 ${n} 댁 창을 잰 뒤에 알려 드립니다.`,
@@ -196,10 +173,6 @@ export function ray(p: Page) {
   const g = intentOf(w);
   const cityFull = CITY_FULL[p.city];
   const pl = placeLines(P, w, wl);
-  USED.set = new Set();
-  USED.tail = [`${n} ${w} 상담 전화는 ${CONTACT.phone}입니다.`, `${w} 상담의 방문 실측과 견적은 무료입니다.`, `${n} 방문 날짜는 통화로 정합니다.`, `${w} 상담은 전화 한 통으로 시작합니다.`, `샘플은 ${n} 댁으로 가져갑니다.`,
-    `${w} 상담은 예약제로 진행합니다.`, `${w} 치수는 창마다 따로 잽니다.`, `${w} 견적은 창별로 나눠 드립니다.`, `${w} 설치 날짜는 미리 약속합니다.`, `원단은 집에서 대어 보고 고릅니다.`, `결제는 간편결제와 카드형 지역화폐도 됩니다.`];
-
   // h1 수식어 — 그 페이지 사실(단지·동네)과 상품·의도 문구 가운데 해시로 고른다. '키워드 수식어' 40자 안에서
   const subs: string[] = g === 'price' ? ['창 크기·원단·주름으로 정하는 견적', '실측 뒤에 안내하는 금액 기준', '견적이 달라지는 네 가지']
     : g === 'movein' ? ['입주 날짜에 맞춘 실측·설치 일정', '빈집 실측부터 입주 전 설치까지', '집 전체 창 한 번에 맞추기']
@@ -213,7 +186,7 @@ export function ray(p: Page) {
   const title = kwTitle(p.kw, h1sub);
 
   const lead = `${WORD_LINE[w](n)} ${pick([
-    `저희 ${BRAND}은 수원 영통 매장에서 ${n}까지 샘플을 들고 찾아가 창을 잽니다.`,
+    `저희 ${j(BRAND, '은')} 수원 영통 매장에서 ${n}까지 샘플을 들고 찾아가 창을 잽니다.`,
     `${n} 댁으로 샘플을 가져가 창을 재고, 그 자리에서 견적까지 말씀드려요.`,
     `${n} 방문 실측과 견적은 무료이고, 전화로 날짜만 잡으시면 됩니다.`], s, 'lead')}`;
 
@@ -226,7 +199,7 @@ export function ray(p: Page) {
       : p.service === '커튼' ? `${j(p.kw, '은')} 창 치수를 재서 원단·주름·기장을 정해 맞춰 만들고, ${n}에서는 주로 ${svc.rooms}에 답니다.`
       : `${j(p.kw, '은')} ${j(svc.one, '을')} 말하며, ${n}에서는 주로 ${svc.rooms}에 답니다.`,
     pl[0],
-    pick([`${BRAND}은 전화 예약을 받으면 샘플을 가지고 ${j(n, '으로')} 방문해 무료로 실측하고 견적을 냅니다.`,
+    pick([`${j(BRAND, '은')} 전화 예약을 받으면 샘플을 가지고 ${j(n, '으로')} 방문해 무료로 실측하고 견적을 냅니다.`,
       `방문 실측과 견적은 무료이며, ${n} 댁 창에 샘플을 대어 본 뒤 결정하시면 됩니다.`], s, 'sum'),
   ].join(' ');
 
@@ -239,44 +212,28 @@ export function ray(p: Page) {
     ['상담', '전화 예약 → 샘플 지참 방문 실측 · 무료 견적'],
   ];
 
-  const what = svc.what.map((f) => f(n));
-  const check = svc.check.map((f) => f(n));
-  const pair = svc.pair.map((f) => f(n));
-  const il = intentLines(g, n, w, wl);
-  const proc = processLines(n, w, wl);
-  const gc = genCheck(n, w, wl), gp = genPair(n, w, wl);
-  const p2 = para(pl[0], pl.slice(1), proc.slice(1, 4), s, 's2p');
-  const p4 = para(firstOf(proc.slice(0, 2), s, 's4f'), proc, gc, s, 's4p');
+  const what = svc.what.map((f) => bare(f(T)));
+  const check = svc.check.map((f) => bare(f(T)));
+  const pair = svc.pair.map((f) => bare(f(T)));
+  const il = intentLines(g, T, w, wl);
+  const care = pick(CARE[wl.includes('블라인드') || wl.includes('롤스크린') || svc.kind === '블라인드' ? '블라인드' : '커튼'], s, 'care');
+  // 지역 사실 절: 첫 문장(지역 사실) + 이어지는 사실 2~3문장. 둘째 문장부터는 꾸밈말의 지역 이름을 뺀다('권선구 커튼 상담' → '커튼 상담')
+  const thin = (x: string) => x.split(p.kw).map((y) => y.split(`같은 ${n} 안에서도 `).join('').split(`${n} 집 ${wl}`).join(wl).split(`${n} `).join('')).join(p.kw);
+  const facts2 = [pl[0], ...win(pl.slice(1), s, 's2', size(s, 's2') - 1).map(thin)].join(' ');
   const S = [
-    { sub: pick(['어떤 제품이고 어디에 다나', '기본부터 짚어 보면', '무엇을 고르는 일인가'], s, 's1'), p: para(WORD_LINE[w](n), what, [...pl.slice(1, 3), ...gc.slice(3)], s, 's1p', 2) },
-    { sub: pick(P.kind === '단지' ? ['단지 사실과 창 사정', '준공 연도·세대 수로 보는 창', '이 단지에서 먼저 볼 것'] : ['집과 창 사정', '단지·세대 사실', '이 동네에서 먼저 볼 것'], s, 's2'), p: p2 },
-    { sub: pick(['고를 때 확인할 것', '실측 때 같이 보는 것', '놓치기 쉬운 확인 사항'], s, 's3'), p: para(firstOf(gc, s, 's3f'), check, [...gc, ...pl.slice(3), ...proc.slice(5)], s, 's3p', 2) },
-    { sub: pick(['실측부터 설치까지', '상담은 이렇게 진행합니다', '예약에서 설치까지 순서'], s, 's4'), p: p4 },
-    { sub: pick(['같이 다는 조합', '방마다 나누는 방법', '함께 보면 좋은 구성'], s, 's5'), p: para(firstOf(gp, s, 's5f'), pair, [...gp, ...what], s, 's5p', 2) },
-    { sub: pick(INTENT_H[g], s, 's6'), p: para(il.first, il.rest, [...proc.slice(4), ...gp, ...gc, ...check, ...pair], s, 's6p') },
+    { sub: pick(['어떤 제품이고 어디에 다나', '기본부터 짚어 보면', '무엇을 고르는 일인가'], s, 's1'), p: win(what, s, 's1', size(s, 's1')).join(' ') },
+    { sub: pick(P.kind === '단지' ? ['단지 사실과 창 사정', '준공 연도·세대 수로 보는 창', '이 단지에서 먼저 볼 것'] : ['집과 창 사정', '단지·세대 사실', '이 동네에서 먼저 볼 것'], s, 's2'), p: facts2 },
+    { sub: pick(['고를 때 확인할 것', '실측 때 같이 보는 것', '놓치기 쉬운 확인 사항'], s, 's3'), p: win(check, s, 's3', size(s, 's3')).join(' ') },
+    { sub: pick(['같이 다는 조합', '방마다 나누는 방법', '함께 보면 좋은 구성'], s, 's5'), p: win(pair, s, 's5', size(s, 's5')).join(' ') },
+    { sub: `관리 요령 — ${care.h}`, p: care.p },
+    { sub: pick(INTENT_H[g], s, 's6'), p: g === 'base' ? pick(HOW, s, 'how') : [bare(il.first), ...win(il.rest.map(bare), s, 's6', 3)].join(' ') },
   ];
-  const KW_AT = new Set([0, 5]); // 절 6개 중 2개 h2 에만 키워드 전체 (2026-12-03 — 소제목마다 검색어를 되풀이하지 않는다)
-  // 지역 이름은 문단 첫 문장에만 남긴다: 둘째 문장부터는 '권선구 댁', '권선구 커튼 상담' 같은 꾸밈말의 지역 이름을 뺀다.
-  // '권선구에는 단지 141곳'처럼 조사가 붙은 사실 문장과 키워드 전체는 그대로 둔다.
-  const thin = (t: string) => { const ss = t.split(/(?<=[.?!])\s+/); return ss.map((x, i) => (i === 0 ? x : x.split(p.kw).map((y) => y.split(`${n} 집도 `).join('').split(`${n} 집 ${wl}`).join(wl).split(`${n} `).join('')).join(p.kw))).join(' '); };
-  // 한 문단에 키워드 전체가 3번을 넘으면 넷째부터는 지역을 뺀 단어만
-  const capN = (t: string, max: number) => { let k = 0; return t.split(p.kw).reduce((acc, part, i) => acc + (i === 0 ? '' : (++k > max ? w : p.kw)) + part, ''); };
-  const cnt = (t: string) => t.split(p.kw).length - 1;
-  // 키워드를 줄여 문단이 200자 아래로 내려가면(이름이 긴 단지) 짧은 문장을 덧붙인다
-  const refill = (t: string, i: number, tu: Set<string>) => { let k = 0; while (nsp(t) < 200 && k < 11) { const x = USED.tail[(i + k++) % USED.tail.length]; if (!x.includes(p.kw) && !tu.has(x) && !S.some((y) => y.p.includes(x)) && nsp(t) + nsp(x) <= 260) { t += ` ${x}`; tu.add(x); } } return t; };
-  const mk = (max: number) => { const tu = new Set<string>(); return S.map((x, i) => ({ h: KW_AT.has(i) ? `${p.kw}${i % 2 ? ' — ' : ': '}${x.sub}` : x.sub, p: refill(capN(thin(x.p), max), i * 2, tu) })); };
+  const KW_AT = new Set([0, 5]); // 절 6개 중 2개 h2 에만 키워드 전체
+  const sections = S.map((x, i) => ({ h: KW_AT.has(i) ? `${p.kw}${i % 2 ? ' — ' : ': '}${x.sub}` : x.sub, p: x.p }));
 
-  const sf = shuffle(svc.faq, s, 'fq').slice(0, 2).map((f) => ({ q: f.q(n), a: f.a(n) }));
-  const cf = shuffle(COMMON_FAQ, s, 'cq').slice(0, 2).map((f) => ({ q: f.q(n, w), a: f.a(n, w) }));
+  const sf = shuffle(svc.faq, s, 'fq').slice(0, 2).map((f) => ({ q: f.q(n), a: bare(f.a(T)) }));
+  const cf = shuffle(COMMON_FAQ, s, 'cq').slice(0, 2).map((f) => ({ q: f.q(n, w), a: bare(f.a(T, w)) }));
   const faq = [...sf, ...cf];
-  // 키워드 전체 횟수(h1 1 + 핵심 요약·FAQ·관련 안내 h2 3 + 본문) 20회 이하: 넘으면 문단 안 반복을 3 → 2 → 1 → 0 으로 줄인다
-  const fixed = 4 + cnt(lead) + cnt(summary) + faq.reduce((a, f) => a + cnt(f.q) + cnt(f.a), 0);
-  let sections = mk(3);
-  for (const max of [2, 1, 0]) {
-    if (fixed + sections.reduce((a, x) => a + cnt(x.h) + cnt(x.p), 0) <= 19) break;
-    sections = mk(max);
-  }
-
   // 견적이 달라지는 기준(업체가 안내하는 네 가지 — intentLines price 와 같은 내용). 금액 숫자는 쓰지 않는다
   const quote: [string, string][] = [
     ['창 크기', '가로·세로가 커질수록 원단과 레일이 더 들어갑니다'],
