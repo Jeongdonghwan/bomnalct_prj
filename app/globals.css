@@ -932,3 +932,7 @@ html body:has(:is(#vb, #vc):checked) .nav-m, html body:has(:is(#vb, #vc):checked
 .hc-end { margin: 0 20px 20px; border-radius: 28px; }
 .sticky-bar .hero-cta a { border-radius: 12px; }
 @media (max-width: 899px) { .hc-hero { margin: 8px 10px 0; border-radius: 22px; } .hc-end { margin: 0 10px 10px; border-radius: 22px; } .hc-pg article { flex-basis: 80%; } }
+/* A 히어로 안내 문구가 잘 안 보인다는 지적(2026-12-03) — 글자를 키우고 굵게, 흰색 그대로, 그림자 진하게, 사진 덮개도 조금 더 어둡게 */
+.hf3::after { background: rgba(12, 24, 18, .46); }
+.hf3 .hf-note { font-size: 1.14rem; font-weight: 600; line-height: 1.75; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.7), 0 2px 20px rgba(0,0,0,.6); }
+@media (max-width: 899px) { .hf3 .hf-note { font-size: 1rem; word-break: keep-all; text-wrap: balance; } }
