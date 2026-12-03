@@ -3,7 +3,7 @@
 // 같은 문장 비율(같은 단어끼리·같은 곳끼리), 조사 의심, 요약 길이
 import { OPEN_PAGES, PLACES } from '../lib/data';
 import { ray } from '../lib/compose';
-import { BRAND } from '../lib/site';
+import { BRAND_SHORT as BRAND } from '../lib/site';
 
 const nsp = (t: string) => t.replace(/\s/g, '').length;
 const sents = (t: string) => t.split(/(?<=[.?!])\s+/).map((x) => x.trim()).filter((x) => x.length > 8);
