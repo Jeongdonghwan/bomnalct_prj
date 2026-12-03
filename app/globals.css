@@ -897,10 +897,16 @@ html body:has(:is(#vb, #vc):checked) .nav-m, html body:has(:is(#vb, #vc):checked
 .hc-end { padding: 104px 0; background: var(--sky); color: #fff; text-align: center; }
 .hc-end .hc-en { color: #c9f0d5; } .hc-end h2 { margin: 0; font-size: clamp(1.6rem, 3vw, 2.4rem); font-weight: 700; line-height: 1.4; letter-spacing: -.04em; } .hc-end .hc-btns { justify-content: center; }
 @media (max-width: 899px) {
-  .hc-hin { grid-template-columns: 1fr; gap: 28px; min-height: 0; padding-top: 56px; padding-bottom: 20px; }
-  .hc-big { font-size: 2rem; } .hc-hnote { font-size: .92rem; margin-top: 16px; } .hc-box { padding: 24px 20px 22px; } .hc-tel { font-size: 1.7rem; } .hc-box p { margin-bottom: 14px; }
+  .hc-hero { background: #fff; } .hc-hero::after { display: none; } .hc-hero .hf-slides { position: relative; inset: auto; height: 62vw; max-height: 340px; overflow: hidden; }
+  .hc-hin { grid-template-columns: 1fr; gap: 24px; min-height: 0; padding-top: 28px; padding-bottom: 44px; }
+  .hc-htx { text-shadow: none; } .hc-hero .hc-en { color: var(--sky); } .hc-h1 { color: #14201a; } .hc-h1 > span:first-child { color: var(--sky); } .hc-hnote { color: var(--muted); }
+  .hc-big { font-size: 2rem; } .hc-hnote { font-size: .92rem; margin-top: 14px; }
+  .hc-box { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 22px 0 0; border-top: 1px solid #14201a; }
+  .hc-box small, .hc-box p, .hc-tel, .hc-box .hc-b-g { grid-column: 1 / 3; } .hc-tel { margin: 0; font-size: 1.9rem; } .hc-box p { margin: 0 0 8px; } .hc-box .hc-b { margin-top: 0; padding: 15px 8px; }
   .hc-end .hc-btns .hc-b { flex: 1 1 100%; }
-  .hc-pg { grid-template-columns: 1fr 1fr; gap: 32px 12px; }
+  .hc-pg { grid-template-columns: 1fr; gap: 0; border-top: 1px solid #14201a; }
+  .hc-pg article { display: grid; grid-template-columns: 116px 1fr; gap: 0 16px; align-content: start; padding: 20px 0; border-bottom: 1px solid var(--line); }
+  .hc-pg figure { grid-row: 1 / 4; align-self: start; } .hc-pg img { aspect-ratio: 1; } .hc-pg h3 { margin: 0 0 6px; font-size: 1.1rem; } .hc-pg p { margin-bottom: 8px; } .hc-pg ul { padding-top: 0; border-top: 0; gap: 6px 12px; }
   .hc-s { padding: 72px 0; } .hc-hd { margin-bottom: 32px; }
   .hc-steps { grid-template-columns: 1fr 1fr; gap: 36px 16px; } .hc-steps li { padding-right: 0; } .hc-steps li::before { display: none; }
   .hc-faq { grid-template-columns: 1fr; gap: 36px; } .hc-faq > div:first-child { position: static; } .hc-more { grid-template-columns: 1fr; gap: 32px; }

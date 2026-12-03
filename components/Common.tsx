@@ -15,6 +15,12 @@ export const IconArrow = () => <Svg d="M5 12h14M13 6l6 6-6 6" size={16} />;
 export const IconPin = () => <Svg d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z" />;
 export const IconDoc = () => <Svg d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5" size={17} />;
 
+// 글 속 전화번호를 누르면 전화가 걸리게 한다(조합기 문장·질문 답에 번호가 글자로만 들어가는 곳)
+export const Tx = ({ t }: { t: string }) => {
+  const a = t.split(CONTACT.phone);
+  return <>{a.map((x, i) => <span key={i}>{i > 0 && <a href={tel}>{CONTACT.phone}</a>}{x}</span>)}</>;
+};
+
 // 버튼 두 개: 전화 예약(주 행동) · 네이버 플레이스(보조)
 export const HeroCta = () => (
   <div className="hero-cta">
@@ -100,7 +106,7 @@ export const Footer = () => (
       </div>
       <ul className="foot-info">
         <li><span>상호</span>{BUSINESS.name}</li>
-        <li><span>주소</span>경기 수원시 {BUSINESS.streetAddress}</li>
+        <li><span>주소</span><a href={PLACE} target="_blank" rel="noopener noreferrer">경기 수원시 {BUSINESS.streetAddress}</a></li>
         <li><span>전화</span><a href={tel}>{CONTACT.phone}</a></li>
         <li><span>상담</span>{CONTACT.hours}</li>
       </ul>

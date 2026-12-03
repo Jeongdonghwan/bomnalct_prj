@@ -6,7 +6,7 @@ import { OPEN_PAGES, pagePath, pageEncodedPath, openCities } from '../../../lib/
 import { getQnas, qnaPath } from '../../../lib/qna';
 import { breadcrumbJsonLd, faqJsonLd, itemListJsonLd } from '../../../lib/jsonld';
 import { BRAND, UPDATED, shareMeta } from '../../../lib/site';
-import { Actions, CaseImg, IconArrow, JsonLd, PhotoTop, casesByTag, pickPhoto } from '../../../components/Common';
+import { Tx, Actions, CaseImg, IconArrow, JsonLd, PhotoTop, casesByTag, pickPhoto } from '../../../components/Common';
 
 export const dynamicParams = false;
 export const generateStaticParams = () => SVC_ORDER.map((svc) => ({ svc }));
@@ -62,7 +62,7 @@ export default function ServicePage({ params }: { params: { svc: string } }) {
 
         <section className="ray-faq" id="faq">
           <h2>{s.name} 자주 묻는 질문</h2>
-          <div className="faq">{faq.map((f) => <details key={f.q} data-reveal><summary>{f.q}<i /></summary><p>{f.a}</p></details>)}</div>
+          <div className="faq">{faq.map((f) => <details key={f.q} data-reveal><summary>{f.q}<i /></summary><p><Tx t={f.a} /></p></details>)}</div>
         </section>
 
         <section className="ray-rel">

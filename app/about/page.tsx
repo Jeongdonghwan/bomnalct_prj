@@ -28,7 +28,7 @@ export default function About() {
           <h2>진행 방식</h2>
           <p className="prose-p">네이버 플레이스에 적어 둔 대로, 매장에서 상담한 뒤에도 설치할 집에서 다시 실측합니다. 실측과 견적, 시공은 무료이고 전화로 예약하시면 샘플을 가지고 방문합니다. 블로그에는 공장 직영으로 제작하고 실측·제작·시공·사후 관리를 외주 없이 직접 한다고 적었습니다.</p>
           <h2>매장과 연락처</h2>
-          <p className="prose-p">상호는 {BUSINESS.name}입니다. 주소는 경기 수원시 {BUSINESS.streetAddress}이고 주차할 수 있습니다.</p>
+          <p className="prose-p">상호는 {BUSINESS.name}입니다. 주소는 <a href={PLACE} target="_blank" rel="noopener noreferrer">경기 수원시 {BUSINESS.streetAddress}</a>이고 주차할 수 있습니다.</p>
           <p className="prose-p">전화 <a href={tel}>{CONTACT.phone}</a> · {CONTACT.hours}. 결제는 간편결제와 카드형 지역화폐를 쓸 수 있습니다.</p>
           <p className="prose-p"><a href={BLOG} target="_blank" rel="noopener noreferrer">네이버 블로그 시공 후기</a> · <a href={PLACE} target="_blank" rel="noopener noreferrer">네이버 플레이스</a> · <Link href="/cases/" prefetch={false}>시공 사례</Link> · <Link href="/qna/" prefetch={false}>자주 묻는 질문</Link></p>
           <h2>이 사이트의 정보</h2>

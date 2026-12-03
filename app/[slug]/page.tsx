@@ -5,7 +5,7 @@ import { OPEN_PAGES, PLACES, getPage, pagePath, pageEncodedPath, cityPath, cityE
 import { ray } from '../../lib/compose';
 import { breadcrumbJsonLd, faqJsonLd, itemListJsonLd, serviceJsonLd, webPageJsonLd } from '../../lib/jsonld';
 import { BRAND, UPDATED, shareMeta } from '../../lib/site';
-import { Actions, IconArrow, JsonLd, PhotoTop, pickPhoto } from '../../components/Common';
+import { Tx, Actions, IconArrow, JsonLd, PhotoTop, pickPhoto } from '../../components/Common';
 
 export const dynamicParams = false;
 
@@ -77,7 +77,7 @@ export default function KeywordPage({ params }: { params: { slug: string } }) {
       <div className="wrap">
         <section className="answer" data-reveal>
           <h2>{p.kw} 핵심 요약</h2>
-          <p>{r.summary}</p>
+          <p><Tx t={r.summary} /></p>
           <dl>{r.facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
         </section>
       </div>
@@ -87,7 +87,7 @@ export default function KeywordPage({ params }: { params: { slug: string } }) {
           {r.sections.map((x, i) => (
             <section key={x.h} data-reveal>
               <h2>{x.h}</h2>
-              <p>{x.p}</p>
+              <p><Tx t={x.p} /></p>
             </section>
           ))}
         </article>
@@ -104,7 +104,7 @@ export default function KeywordPage({ params }: { params: { slug: string } }) {
         <section className="ray-faq" id="faq">
           <h2>{p.kw} 자주 묻는 질문</h2>
           <div className="faq">
-            {r.faq.map((f) => <details key={f.q} data-reveal><summary>{f.q}<i /></summary><p>{f.a}</p></details>)}
+            {r.faq.map((f) => <details key={f.q} data-reveal><summary>{f.q}<i /></summary><p><Tx t={f.a} /></p></details>)}
           </div>
         </section>
 
