@@ -639,7 +639,6 @@ html:not(.scrolled) body:has(.hero-full) .nav-m, html:not(.scrolled) body:has(.h
 .sec-tiles .plist-etc { margin-top: 52px; }
 @media (max-width: 700px) { .tiles { grid-template-columns: 1fr; } .tile { aspect-ratio: 16 / 11; } .tile-tx { left: 18px; right: 18px; bottom: 16px; } }
 .hero-full { min-height: min(100svh, 1100px); }
-html:not(.scrolled) body:has(.hero-full) .sticky-bar { transform: translateY(100%) !important; }
 
 /* 2026-11-30 메인 홈 세 구역 — 가로 넘김(상품), 접이식(지역), 2단(질문). 링크는 접혀 있어도 HTML 에 있다 */
 .ps-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 52px 0 0; padding-bottom: 14px; border-bottom: 1px solid var(--ink); }
@@ -715,7 +714,6 @@ html:not(.scrolled) body:has(.hero-full) .sticky-bar { transform: translateY(100
 #va:checked ~ .sian-sw label[for="va"], #vb:checked ~ .sian-sw label[for="vb"] { background: #fff; color: #111; }
 #va:focus-visible ~ .sian-sw label[for="va"], #vb:focus-visible ~ .sian-sw label[for="vb"] { outline: 2px solid #6ea0ff; outline-offset: 2px; }
 @media (max-width: 899px) { .sian-sw { bottom: 96px; } .sian-sw h1 { display: none; } }
-body:has(.sian) .sticky-bar { display: none; }
 
 /* 시안 B 를 볼 때는 머리글을 사진 위 투명이 아니라 보통 흰 머리글로 */
 html body:has(:is(#vb, #vc):checked) .site-header { position: sticky; background: var(--paper); }
@@ -897,16 +895,14 @@ html body:has(:is(#vb, #vc):checked) .nav-m, html body:has(:is(#vb, #vc):checked
 .hc-end { padding: 104px 0; background: var(--sky); color: #fff; text-align: center; }
 .hc-end .hc-en { color: #c9f0d5; } .hc-end h2 { margin: 0; font-size: clamp(1.6rem, 3vw, 2.4rem); font-weight: 700; line-height: 1.4; letter-spacing: -.04em; } .hc-end .hc-btns { justify-content: center; }
 @media (max-width: 899px) {
-  .hc-hero { background: #fff; } .hc-hero::after { display: none; } .hc-hero .hf-slides { position: relative; inset: auto; height: 62vw; max-height: 340px; overflow: hidden; }
-  .hc-hin { grid-template-columns: 1fr; gap: 24px; min-height: 0; padding-top: 28px; padding-bottom: 44px; }
-  .hc-htx { text-shadow: none; } .hc-hero .hc-en { color: var(--sky); } .hc-h1 { color: #14201a; } .hc-h1 > span:first-child { color: var(--sky); } .hc-hnote { color: var(--muted); }
-  .hc-big { font-size: 2rem; } .hc-hnote { font-size: .92rem; margin-top: 14px; }
-  .hc-box { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 22px 0 0; border-top: 1px solid #14201a; }
-  .hc-box small, .hc-box p, .hc-tel, .hc-box .hc-b-g { grid-column: 1 / 3; } .hc-tel { margin: 0; font-size: 1.9rem; } .hc-box p { margin: 0 0 8px; } .hc-box .hc-b { margin-top: 0; padding: 15px 8px; }
+  /* 모바일: 상담 상자는 숨긴다 — 화면 아래 고정 막대(전화·플레이스)가 같은 일을 한다. 사진을 크게, 제목은 사진 아래쪽에 */
+  .hc-box { display: none; }
+  .hc-hin { grid-template-columns: 1fr; align-items: end; min-height: 74svh; padding-top: 40px; padding-bottom: 36px; }
+  .hc-big { font-size: 2.1rem; } .hc-hnote { font-size: .92rem; margin-top: 14px; }
   .hc-end .hc-btns .hc-b { flex: 1 1 100%; }
-  .hc-pg { grid-template-columns: 1fr; gap: 0; border-top: 1px solid #14201a; }
-  .hc-pg article { display: grid; grid-template-columns: 116px 1fr; gap: 0 16px; align-content: start; padding: 20px 0; border-bottom: 1px solid var(--line); }
-  .hc-pg figure { grid-row: 1 / 4; align-self: start; } .hc-pg img { aspect-ratio: 1; } .hc-pg h3 { margin: 0 0 6px; font-size: 1.1rem; } .hc-pg p { margin-bottom: 8px; } .hc-pg ul { padding-top: 0; border-top: 0; gap: 6px 12px; }
+  /* 상품은 옆으로 넘기는 큰 카드 */
+  .hc-pg { display: flex; gap: 12px; margin: 0 -16px; padding: 0 16px 6px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; } .hc-pg::-webkit-scrollbar { display: none; }
+  .hc-pg article { flex: 0 0 78%; scroll-snap-align: center; }
   .hc-s { padding: 72px 0; } .hc-hd { margin-bottom: 32px; }
   .hc-steps { grid-template-columns: 1fr 1fr; gap: 36px 16px; } .hc-steps li { padding-right: 0; } .hc-steps li::before { display: none; }
   .hc-faq { grid-template-columns: 1fr; gap: 36px; } .hc-faq > div:first-child { position: static; } .hc-more { grid-template-columns: 1fr; gap: 32px; }
@@ -919,3 +915,6 @@ html body:has(:is(#vb, #vc):checked) .nav-m, html body:has(:is(#vb, #vc):checked
 #vc:checked ~ .sian-sw label[for="vc"] { background: #fff; color: #111; }
 
 .hf3 .hf-h, .hf3 .hf-note, .hf3 .hf-eyebrow { text-shadow: 0 1px 18px rgba(0,0,0,.45); }
+
+/* 모바일: 아래 고정 막대는 첫 화면부터 항상 보인다(2026-12-03, 사용자 지시) */
+@media (max-width: 899px) { .sticky-bar { transform: none !important; } }
