@@ -82,7 +82,7 @@ export const Header = () => (
     <div className="wrap header-inner">
       <Link href="/" className="logo" aria-label={`${BRAND} 홈`} prefetch={false}>
         <LogoMark />
-        <span className="logo-text"><b>{BRAND}</b><small>수원·동탄 커튼 · 블라인드 맞춤 제작</small></span>
+        <span className="logo-text"><b>{BRAND}</b><small style={{ letterSpacing: '.14em' }}>CURTAIN &amp; BLIND</small></span>
       </Link>
       <nav className="nav" aria-label="주 메뉴">
         {NAV.map(([h, t]) => <Link key={h} href={h} className="hide-m" prefetch={false}>{t}</Link>)}

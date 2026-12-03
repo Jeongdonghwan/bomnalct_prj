@@ -3,7 +3,7 @@
 // 확인 필요(SITE.md): 도메인, 상담 전화(사용자가 따로 알려 주기로 함 — 지금은 플레이스 안심번호), 동탄점 주소.
 
 export const SITE_URL = process.env.SITE_URL || 'https://bomnalcurtain.co.kr'; // 2026-12-02 확정(scripts/build_pages.py·data/drip.json 도 같은 값)
-export const BRAND = '봄날애 커튼블라인드'; // 2026-12-03 사용자 지시: 상호에 블라인드까지. 본문 문장 속 줄임 이름(봄날애커튼)은 그대로
+export const BRAND = '봄날애커튼 블라인드'; // 2026-12-03 사용자 지시: 상호에 블라인드까지. 본문 문장 속 줄임 이름(봄날애커튼)은 그대로
 export const BRAND_SHORT = '봄날애커튼'; // 키워드 페이지 title 끝에만 쓴다 — 긴 상호를 붙이면 40자를 넘어 상호가 빠지는 쪽이 4,139 → 8,142 로 늘어서
 export const SITE_NAME = `${BRAND} | 수원·동탄 커튼·블라인드 맞춤 제작`;
 
