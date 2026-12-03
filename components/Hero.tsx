@@ -14,8 +14,8 @@ export const HeroA = ({ h = true }: { h?: boolean }) => (
       <div className="hf-slides">{SLIDES.map((id) => <CaseImg key={id} id={id} lazy={false} />)}</div>
       <div className="hf3-in">
         <p className="hf-eyebrow">CURTAIN · BLIND — SUWON · DONGTAN</p>
-        <Title h={h} cls="hf-h"><span>수원·동탄 커튼·블라인드</span>{' '}<span className="hero-sub">샘플을 들고 가서<br />창마다 재고 맞춥니다</span></Title>
-        <p className="hf-note">매장에서 고르셔도 치수는 댁에서 다시 잽니다. 실측과 견적은 무료입니다.</p>
+        <Title h={h} cls="hf-h"><span>수원·동탄 커튼·블라인드</span>{' '}<span className="hero-sub">다양한 샘플을 들고<br />현장으로 찾아갑니다</span></Title>
+        <p className="hf-note">벽지·조명·커튼박스까지 현장에 맞춰 정확하게 맞춤 제작합니다.<br />무료 방문 실측 상담을 도와드립니다.</p>
         <p className="hf-btns"><a className="lk lk-green" href={tel}><IconPhone />전화 걸기</a><a className="lk lk-wline" href={PLACE} target="_blank" rel="noopener noreferrer">네이버 플레이스</a></p>
         <p className="hf-dots" aria-hidden="true"><span /><span /><span /></p>
       </div>
