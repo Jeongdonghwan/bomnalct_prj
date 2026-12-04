@@ -126,7 +126,7 @@ export default function KeywordPage({ params }: { params: { slug: string } }) {
         <section className="ray-faq" id="faq">
           <h2>{p.kw} 자주 묻는 질문</h2>
           <div className="faq">
-            {r.faq.map((f) => <details key={f.q} data-reveal><summary>{f.q}<i /></summary><p><Tx t={f.a} /></p></details>)}
+            {r.faq.map((f) => <details key={f.q} open data-reveal><summary>{f.q}<i /></summary><p><Tx t={f.a} /></p></details>)}
           </div>
         </section>
 
