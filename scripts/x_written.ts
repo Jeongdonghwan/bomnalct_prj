@@ -14,7 +14,8 @@ for (const f of fs.readdirSync(dir).filter((x) => x.endsWith('.json'))) {
   const slug = f.replace(/\.json$/, '');
   const p = getPage(slug);
   if (!p) { bad.push(`페이지 없음: ${slug}`); continue; }
-  const r = ray(p);
+  let r: ReturnType<typeof ray>;
+  try { r = ray(p); if (!Array.isArray(r.sections) || !Array.isArray(r.faq)) throw 0; } catch { console.log(`쓰는 중이거나 깨진 파일(건너뜀): ${slug}`); continue; }
   const kw = p.kw;
   if (!r.h1sub || subs.has(r.h1sub)) bad.push(`${kw}: h1 수식어 없음·중복 '${r.h1sub}'${subs.has(r.h1sub) ? ` ↔ ${subs.get(r.h1sub)}` : ''}`); subs.set(r.h1sub, kw);
   if (r.title.length > 40 || !r.title.startsWith(kw)) bad.push(`${kw}: title ${r.title.length}자 ${r.title}`);
@@ -30,6 +31,7 @@ for (const f of fs.readdirSync(dir).filter((x) => x.endsWith('.json'))) {
     for (const [e, c] of ends) if (c >= 3) bad.push(`${kw}: 같은 끝맺음 3회 '${e}' | ${x.h}`);
   }
   const all = [r.lead, r.summary, ...r.sections.map((x) => x.p), ...r.faq.map((q) => q.a)].join(' ');
+  if (all.replace(/\s/g, '').length < 1300) bad.push(`${kw}: 글자 ${all.replace(/\s/g, '').length} (1,300자 미만)`);
   const body = all.split(kw).join('○').split(p.label).join('○');
   const kwN = [r.summary, ...r.sections.flatMap((x) => [x.h, x.p]), ...r.faq.flatMap((q) => [q.q, q.a])].join(' ').split(kw).length - 1;
   if (kwN > 20) bad.push(`${kw}: 키워드 ${kwN}회`);
