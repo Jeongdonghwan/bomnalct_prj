@@ -462,7 +462,7 @@ p.center { margin: 32px 0 0; }
 .hc-sms b { font-size: clamp(.9rem, 4.2vw, 1.08rem); }
 @media (max-width: 420px) { .hero-cta a, .sticky-bar .hero-cta a { padding: 10px 8px; gap: 7px; } .hc-ico, .sticky-bar .hc-ico { width: 32px; height: 32px; } .sticky-bar .hc-call b { font-size: clamp(.84rem, 4.1vw, 1.05rem); } }
 .nav .nav-call, .logo-text b { white-space: nowrap; }
-@media (max-width: 420px) { .nav .nav-call { padding: 9px 12px; font-size: clamp(.8rem, 3.9vw, .95rem); } .logo-text b { font-size: clamp(.95rem, 4.6vw, 1.22rem); } }
+@media (max-width: 420px) { .nav .nav-call { padding: 9px 12px; font-size: clamp(.8rem, 3.9vw, .95rem); } .logo-text b { font-size: clamp(.95rem, 4.6vw, 1.22rem); white-space: normal; word-break: keep-all; line-height: 1.15; } .nav { flex: none; } }
 
 /* 작업 절차: 번호 원 · 제목(왼쪽 선)+설명 · 오른쪽 사진 */
 .principles { grid-template-columns: 1fr; max-width: 760px; margin: 0 auto; }
