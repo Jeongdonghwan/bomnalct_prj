@@ -10,6 +10,8 @@ import { BRAND, CONTACT, BUSINESS, kwTitle } from './site';
 import { SVC, WORD_LINE, intentOf, Intent } from './svc';
 import { j } from './ko';
 import { PARA } from './para';
+import fs from 'fs';
+import path from 'path';
 
 export { SVC, SVC_ORDER } from './svc';
 
@@ -237,7 +239,10 @@ export function ray(p: Page) {
     ['주름 양·장 수', '주름을 넉넉히 잡거나 이중으로 달면 원단이 더 들어갑니다'],
     ['레일·부속', '전동 레일, 방염 원단처럼 사양이 더해지면 견적서에 따로 적습니다'],
   ];
-  return { title, cat: `${p.city} · ${CAT[P.kind]} · ${svc.name}`, h1sub, lead, summary, facts, sections, faq, svc, description: desc80(p, P), wl, quote };
+  // §5-7(2026-12-07): 페이지마다 새로 쓴 글(content/pages/<slug>.json — lead·summary·sections·faq)이 있으면 조합 글 대신 싣는다. 형식(h1·title·description·정보 칸·표)은 그대로
+  const wf = path.join(process.cwd(), 'content', 'pages', `${p.slug}.json`);
+  const written: Partial<{ h1sub: string; lead: string; summary: string; sections: { h: string; p: string }[]; faq: { q: string; a: string }[] }> = fs.existsSync(wf) ? JSON.parse(fs.readFileSync(wf, 'utf8')) : {};
+  return { title, cat: `${p.city} · ${CAT[P.kind]} · ${svc.name}`, h1sub, lead, summary, facts, sections, faq, svc, description: desc80(p, P), wl, quote, ...written, ...(written.h1sub ? { title: kwTitle(p.kw, written.h1sub) } : {}) };
 }
 
 // description 45~80자(§5-3): 키워드 → 이 페이지 관련 링크에 실제로 있는 다른 상품 2~3개 → 페이지 사실 하나 → 상담 전화.
