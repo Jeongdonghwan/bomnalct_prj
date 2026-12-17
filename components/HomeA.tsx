@@ -8,6 +8,7 @@ import { BLOG, BRAND, CONTACT, PLACE, shareMeta, tel } from '../lib/site';
 import { faqJsonLd, itemListJsonLd } from '../lib/jsonld';
 import { HeroA } from '../components/Hero';
 import { CaseImg, IconArrow, JsonLd, casesByTag } from '../components/Common';
+import HomeMoreLinks from './HomeMoreLinks';
 
 const HOME_TITLE = `${BRAND} | 수원·동탄 커튼·블라인드 맞춤 제작`;
 const HOME_DESC = '수원·동탄 맞춤 커튼, 암막커튼, 차르르커튼, 콤비·우드·알루미늄 블라인드. 샘플을 들고 가는 무료 방문 실측과 견적.';
@@ -189,6 +190,8 @@ export function HomeA({ h = true }: { h?: boolean }) {
           </div>
         </div>
       </section>
+      <HomeMoreLinks />
+
     </main>
   );
 }
